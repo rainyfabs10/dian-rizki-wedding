@@ -1209,12 +1209,28 @@
 
   /* ---------- MUSIK LATAR + SOUND KLIK ----------
      Lagu: "Sweet Serenity" — BeeWaee, diputar dari pemutar resmi
-     YouTube di bagian penutup (tautan pilihan mempelai). Mulai saat
-     "Buka Undangan" ditekan, tombol melayang untuk jeda/putar, dan
-     berputar ulang (loop). Setiap tombol & tautan berbunyi klik lembut. */
+     YouTube di bagian penutup (tautan pilihan mempelai). Dua detik
+     pertama lagu dipotong, tombol melayang untuk jeda/putar, dan
+     lagu berputar ulang (loop) kembali ke detik ke-2. Setiap tombol
+     & tautan berbunyi klik lembut.
+
+     Cara memotong 2 detik pertama (diperbaiki): JANGAN memakai
+     start=2 di alamat embed dan JANGAN seekTo sebelum lagu pertama
+     kali berbunyi. Kombinasi itu membuat pemutar di HP berhenti di
+     keadaan cued/buffering: perintah playVideo yang dikirim pada
+     tick yang sama tertimpa seek, izin putar dari ketukan "Buka
+     Undangan" keburu lewat selagi seek buffering, dan setiap
+     percobaan berikutnya mengulang seek yang sama sehingga lagu
+     tidak pernah berbunyi. Urutan yang aman: playVideo dulu sampai
+     pemutar benar-benar berbunyi (state 1), baru seekTo(2) sekali
+     selagi berbunyi — seek saat berbunyi tidak menghentikan lagu.
+     Bila laporan state tidak sampai, seek cadangan dikirim sesaat
+     setelah playVideo; bila itu pun gagal, lagu tetap berbunyi dari
+     awal, tidak mati. */
   var actx=null, clickGain=null, lastClickAt=0;
+  var musicStart=2, musicStarted=false, musicSeekDone=false;
   var musicPlaying=false, musicWanted=false, resumeOnVisible=false;
-  var ytState=-1, playAttempt=0;
+  var ytState=-1, playAttempt=0, seekTimer=null, lastLoopSeekAt=0;
   var musicBtn=document.getElementById('musicBtn');
   var ytFrame=document.getElementById('ytMusic');
 
@@ -1228,28 +1244,76 @@
     ytFrame.contentWindow.postMessage(JSON.stringify(
       {event:'listening',id:'ytMusic',channel:'widget'}),'https://www.youtube.com');
   }
+  /* geser ke detik ke-2, sekali per putaran, hanya selagi lagu
+     memang diminta berbunyi */
+  function seekToMusicStart(){
+    if(musicSeekDone||!musicWanted) return;
+    musicSeekDone=true;
+    clearTimeout(seekTimer); seekTimer=null;
+    ytCommand('seekTo',[musicStart,true]);
+  }
+  function scheduleSeekFallback(){
+    if(musicSeekDone||seekTimer) return;
+    seekTimer=setTimeout(function(){
+      seekTimer=null;
+      /* state 2 = dijeda tamu; selain itu lagu sedang berbunyi /
+         buffering, aman digeser. Bila putar sempat ditahan browser,
+         posisi berhenti di detik ke-2 dan ketukan tombol musik
+         berikutnya langsung memutar dari sana. */
+      if(ytState!==2) seekToMusicStart();
+    },1200);
+  }
   if(ytFrame){
     ytFrame.addEventListener('load',function(){
       ytListen();
       ytCommand('setVolume',[65]);
-      if(musicWanted) ytCommand('playVideo');
+      if(musicWanted){ ytCommand('playVideo'); scheduleSeekFallback(); }
     });
   }
   /* sinkronkan tombol dengan keadaan pemutar yang sebenarnya */
   window.addEventListener('message',function(e){
-    if(e.origin!=='https://www.youtube.com') return;
+    if(e.origin!=='https://www.youtube.com' &&
+       e.origin!=='https://www.youtube-nocookie.com') return;
     var data=e.data;
     if(typeof data==='string'){ try{ data=JSON.parse(data); }catch(err){ return; } }
     if(!data) return;
     if(data.event==='onReady'){
       ytCommand('setVolume',[65]);
-      if(musicWanted) ytCommand('playVideo');
+      if(musicWanted){ ytCommand('playVideo'); scheduleSeekFallback(); }
     }
     if(data.event==='onStateChange'){
       ytState=data.info;
-      if(data.info===1){ musicPlaying=true; musicWanted=true; setMusicBtn(); }
-      else if(data.info===2){ musicPlaying=false; setMusicBtn(); }
-      else if(data.info===0 && musicWanted){ ytCommand('seekTo',[0,true]); ytCommand('playVideo'); }
+      if(data.info===1){
+        musicStarted=true; musicPlaying=true; musicWanted=true; setMusicBtn();
+        seekToMusicStart();
+      }
+      else if(data.info===2){
+        musicPlaying=false;
+        if(musicStarted) musicWanted=false;
+        setMusicBtn();
+      }
+      else if(data.info===0 && musicWanted){
+        /* lagu habis: putar lagi dulu, geser ke detik ke-2 begitu
+           berbunyi (state 1), jangan seek+play pada tick yang sama */
+        musicSeekDone=false;
+        ytCommand('playVideo'); scheduleSeekFallback();
+      }
+    }
+    if(data.event==='infoDelivery' && data.info){
+      if(typeof data.info.playerState==='number') ytState=data.info.playerState;
+      if(ytState===1 && !musicPlaying){
+        musicStarted=true; musicPlaying=true; musicWanted=true; setMusicBtn();
+        seekToMusicStart();
+      }
+      /* loop bawaan pemutar kembali ke detik 0; cegat sesaat sebelum
+         lagu habis supaya putaran berikutnya mulai di detik ke-2 */
+      var t=data.info.currentTime, dur=data.info.duration;
+      if(musicWanted && musicSeekDone && dur>musicStart+1 &&
+         typeof t==='number' && t>=dur-0.4 &&
+         Date.now()-lastLoopSeekAt>5000){
+        lastLoopSeekAt=Date.now();
+        ytCommand('seekTo',[musicStart,true]);
+      }
     }
   });
   function setMusicBtn(){
@@ -1259,18 +1323,32 @@
   }
   function startMusic(){
     musicWanted=true; musicPlaying=true; setMusicBtn();
-    ytListen(); ytCommand('setVolume',[65]); ytCommand('playVideo');
-    /* bila browser menahan putar-otomatis, kembalikan ikon ke "putar"
-       supaya tamu cukup menekan tombol musik sekali lagi */
+    ytListen(); ytCommand('setVolume',[65]);
+    /* putar dulu; pemotongan 2 detik dilakukan seekToMusicStart()
+       begitu lagu berbunyi. Jeda/lanjut tidak mengulang seek karena
+       musicSeekDone tetap true. */
+    ytCommand('playVideo');
+    scheduleSeekFallback();
     var attempt=++playAttempt;
+    /* perintah putar yang sempat hilang dikirim sekali lagi */
+    setTimeout(function(){
+      if(attempt===playAttempt && musicWanted && ytState!==1 && ytState!==3){
+        ytListen(); ytCommand('playVideo'); scheduleSeekFallback();
+      }
+    },2500);
+    /* bila browser menahan putar-otomatis, kembalikan ikon ke "putar"
+       supaya tamu cukup menekan tombol musik sekali lagi; keinginan
+       memutar tidak dibatalkan, jadi pemutar yang baru siap sesudah
+       itu tetap mulai berbunyi */
     setTimeout(function(){
       if(attempt===playAttempt && musicPlaying && ytState!==1 && ytState!==3){
-        musicPlaying=false; musicWanted=false; setMusicBtn();
+        musicPlaying=false; setMusicBtn();
       }
-    },3000);
+    },5000);
   }
   function pauseMusic(){
     musicWanted=false; musicPlaying=false; setMusicBtn();
+    clearTimeout(seekTimer); seekTimer=null;
     ytCommand('pauseVideo');
   }
   musicBtn.addEventListener('click',function(){
