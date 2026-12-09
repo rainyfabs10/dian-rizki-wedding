@@ -45,17 +45,26 @@
   /* ---------- COVER ---------- */
   .cover{position:relative; min-height:100svh; display:flex; flex-direction:column; color:#fff; overflow:hidden}
   .cover>img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 32%}
-  .cover::after{content:""; position:absolute; inset:0;
-    background:linear-gradient(180deg,rgba(63,79,56,.10) 0%,rgba(63,79,56,0) 30%,rgba(63,79,56,0) 58%,rgba(63,79,56,.20) 100%)}
-  .cover-top,.cover-bottom{position:relative; z-index:2; text-align:center; padding:0 28px}
-  .cover-top{padding-top:max(44px,env(safe-area-inset-top,0px)); text-shadow:0 1px 14px rgba(63,79,56,.55)}
-  .cover-top .kicker{color:#f3e8cd}
+  /* bayangan lembut di atas & bawah foto saja, supaya tulisan cover terbaca;
+     bagian tengah foto (wajah mempelai) tetap terang seperti aslinya */
+  .cover::after{content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg,rgba(38,48,33,.42) 0%,rgba(38,48,33,.26) 16%,rgba(38,48,33,0) 36%,rgba(38,48,33,0) 64%,rgba(38,48,33,.30) 84%,rgba(38,48,33,.46) 100%)}
+  /* tulisan cover di lapisan paling atas, di atas dekorasi bunga */
+  .cover-top,.cover-bottom{position:relative; z-index:5; text-align:center; padding:0 28px}
+  .cover-top::before,.cover-bottom::before{content:""; position:absolute; inset:-14px 0; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse closest-side at 50% 42%,rgba(38,48,33,.32),rgba(38,48,33,.14) 58%,rgba(38,48,33,0) 82%)}
+  .cover-bottom::before{background:radial-gradient(ellipse closest-side at 50% 54%,rgba(38,48,33,.28),rgba(38,48,33,.12) 58%,rgba(38,48,33,0) 82%)}
+  .cover-top{padding-top:max(44px,env(safe-area-inset-top,0px));
+    text-shadow:0 1px 3px rgba(31,40,27,.7),0 2px 16px rgba(31,40,27,.6)}
+  .cover-top .kicker{color:#ffefc4; font-weight:600}
   .cover-names{font-size:clamp(3.4rem,15vw,4.6rem); line-height:1.08; margin:6px 0 2px}
   .cover-names .amp{font-size:.62em; color:#f0c9cf}
-  .cover-date{letter-spacing:.42em; font-size:.85rem; margin-top:8px; text-indent:.42em}
+  .cover-date{letter-spacing:.42em; font-size:.85rem; font-weight:600; color:#fff; margin-top:8px; text-indent:.42em}
   .cover-bottom{margin-top:auto; padding-bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .guest-label{font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:#fff; text-shadow:0 1px 10px rgba(63,79,56,.6)}
-  .guest-name{font-family:"Cormorant Garamond",serif; font-size:1.55rem; font-weight:600; margin:4px 0 18px; text-shadow:0 1px 12px rgba(63,79,56,.65)}
+  .guest-label{font-size:.82rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#fff;
+    text-shadow:0 1px 3px rgba(31,40,27,.75),0 2px 14px rgba(31,40,27,.65)}
+  .guest-name{font-family:"Cormorant Garamond",serif; font-size:1.55rem; font-weight:600; margin:4px 0 18px;
+    text-shadow:0 1px 3px rgba(31,40,27,.75),0 2px 16px rgba(31,40,27,.65)}
   .btn-open{
     display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(255,255,255,.65);
     background:linear-gradient(180deg,#c9a45f,#b08d4f); color:#fff; border-radius:999px;
@@ -63,7 +72,7 @@
     box-shadow:0 10px 26px rgba(0,0,0,.35); transition:transform .25s ease, box-shadow .25s ease;
   }
   .btn-open:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(0,0,0,.4)}
-  .cover-note{font-size:.72rem; color:rgba(255,255,255,.95); text-shadow:0 1px 8px rgba(63,79,56,.6); margin:16px auto 0; max-width:320px; line-height:1.5}
+  .cover-note{font-size:.72rem; color:#fff; text-shadow:0 1px 3px rgba(31,40,27,.8),0 1px 12px rgba(31,40,27,.7); margin:16px auto 0; max-width:320px; line-height:1.5}
 
   /* ---------- SECTIONS ---------- */
   section{position:relative; padding:64px 30px; text-align:center; overflow:hidden}
@@ -388,20 +397,23 @@
   .floral.bl{bottom:-6px;left:-6px;width:150px;transform:scaleY(-1)}
   .floral.br{bottom:-6px;right:-6px;width:150px;transform:scale(-1,-1)}
   section .floral{width:118px;opacity:.92}
-  .cover-frame{position:absolute; inset:14px; z-index:2; pointer-events:none;
+  /* dekorasi cover tetap di sudut, tapi di bawah tulisan */
+  .cover .floral{z-index:2}
+  .cover-frame{position:absolute; inset:14px; z-index:3; pointer-events:none;
     border:1px solid rgba(232,217,184,.75); border-radius:22px;
     box-shadow:inset 0 0 0 5px rgba(255,255,255,.06), inset 0 0 0 6px rgba(232,217,184,.35)}
-  .cover-names{background:linear-gradient(100deg,#fff 20%,#f3dfae 42%,#fff 58%,#f0c9cf 78%,#fff);
+  .cover-names{text-shadow:none; background:linear-gradient(100deg,#fff 18%,#f0d69c 42%,#fff 58%,#f0bcc6 78%,#fff);
     background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
     animation:fadeUp 1.25s .4s cubic-bezier(.22,.8,.32,1) both, goldShine 7s 2s ease-in-out infinite;
-    filter:drop-shadow(0 2px 12px rgba(0,0,0,.35))}
+    filter:drop-shadow(0 1px 2px rgba(31,40,27,.65)) drop-shadow(0 3px 14px rgba(31,40,27,.55))}
   .cover-names .amp{color:transparent}
   @keyframes goldShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .seal{position:relative; z-index:2; width:104px; height:104px; margin:14px auto 0}
+  .seal{position:relative; z-index:2; width:104px; height:104px; margin:14px auto 0;
+    filter:drop-shadow(0 1px 6px rgba(31,40,27,.65))}
   .seal .ring{position:absolute; inset:0; animation:spinSlow 30s linear infinite}
-  .seal .ring text{font-family:"Jost",sans-serif; font-size:10.5px; letter-spacing:3.2px; fill:#f3e8cd}
+  .seal .ring text{font-family:"Jost",sans-serif; font-size:10.5px; font-weight:600; letter-spacing:3.2px; fill:#ffefc4}
   .seal .heart{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-family:"Great Vibes",cursive; font-size:1.55rem; color:#fff; text-shadow:0 1px 10px rgba(0,0,0,.5)}
+    font-family:"Great Vibes",cursive; font-size:1.55rem; color:#fff; text-shadow:0 1px 3px rgba(31,40,27,.8),0 1px 12px rgba(31,40,27,.7)}
   .sparkles{position:fixed; inset:0; z-index:41; pointer-events:none; overflow:hidden}
   .spark{position:absolute; border-radius:50%; background:radial-gradient(circle,#fff8e1 0%,rgba(232,217,184,0) 70%);
     animation:twinkle ease-in-out infinite}
@@ -481,8 +493,13 @@
   @keyframes routeRing{0%{transform:scale(.45); opacity:.85}80%,100%{transform:scale(2.1); opacity:0}}
   /* dekorasi diperkaya */
   .floral{filter:drop-shadow(0 6px 10px rgba(90,60,40,.22))}
-  .cover .floral.tl,.cover .floral.tr{width:196px}
-  .cover .floral.bl,.cover .floral.br{width:172px}
+  /* diperkecil & digeser ke tepi supaya hanya menyentuh pinggir tulisan */
+  .cover .floral.tl,.cover .floral.tr{width:152px; top:-14px}
+  .cover .floral.tl{left:-16px}
+  .cover .floral.tr{right:-16px}
+  .cover .floral.bl,.cover .floral.br{width:134px; bottom:-14px}
+  .cover .floral.bl{left:-16px}
+  .cover .floral.br{right:-16px}
   section .floral{width:138px}
   .pattern::after{content:""; position:absolute; top:18px; bottom:18px; left:13px; right:13px;
     pointer-events:none; opacity:.55;
@@ -639,7 +656,7 @@
       <div class="seal" aria-hidden="true">
         <svg class="ring" viewBox="0 0 104 104"><defs><path id="sealPath" d="M52,52 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
           <circle cx="52" cy="52" r="49" fill="none" stroke="rgba(232,217,184,.65)"/>
-          <circle cx="52" cy="52" r="31" fill="rgba(38,48,33,.14)" stroke="rgba(232,217,184,.8)"/>
+          <circle cx="52" cy="52" r="31" fill="rgba(38,48,33,.32)" stroke="rgba(232,217,184,.9)"/>
           <text><textPath href="#sealPath">DIAN • RIZKI • 20 JANUARI 2027 • </textPath></text></svg>
         <span class="heart">D&amp;R</span>
       </div>
@@ -1018,6 +1035,7 @@
         <div class="music-card">
           <iframe id="ytMusic" title="Sweet Serenity — BeeWaee (YouTube)"
             src="https://www.youtube.com/embed/CUxNFA6Tej8?enablejsapi=1&amp;rel=0&amp;playsinline=1&amp;loop=1&amp;playlist=CUxNFA6Tej8"
+            loading="eager"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           <p class="music-credit"><a href="https://youtu.be/CUxNFA6Tej8" target="_blank" rel="noopener">Sweet Serenity — BeeWaee</a></p>
@@ -1224,13 +1242,17 @@
      tidak pernah berbunyi. Urutan yang aman: playVideo dulu sampai
      pemutar benar-benar berbunyi (state 1), baru seekTo(2) sekali
      selagi berbunyi — seek saat berbunyi tidak menghentikan lagu.
-     Bila laporan state tidak sampai, seek cadangan dikirim sesaat
-     setelah playVideo; bila itu pun gagal, lagu tetap berbunyi dari
-     awal, tidak mati. */
+     Seek cadangan berdasarkan waktu TIDAK boleh ada: seek yang
+     terkirim selagi pemutar belum berbunyi (masih memuat/buffering)
+     mengulang kesalahan yang sama dan lagu kembali diam, apalagi
+     bila perintah putar ulangnya dilewati saat buffering. Karena
+     itu perintah putar diulang sampai pemutar terkonfirmasi
+     berbunyi, dan seek hanya dikirim sesudah konfirmasi itu. */
   var actx=null, clickGain=null, lastClickAt=0;
   var musicStart=2, musicStarted=false, musicSeekDone=false;
   var musicPlaying=false, musicWanted=false, resumeOnVisible=false;
-  var ytState=-1, playAttempt=0, seekTimer=null, lastLoopSeekAt=0;
+  var ytState=-1, ytReady=false, lastLoopSeekAt=0;
+  var playRetryTimer=null, listenTimer=null;
   var musicBtn=document.getElementById('musicBtn');
   var ytFrame=document.getElementById('ytMusic');
 
@@ -1244,31 +1266,69 @@
     ytFrame.contentWindow.postMessage(JSON.stringify(
       {event:'listening',id:'ytMusic',channel:'widget'}),'https://www.youtube.com');
   }
-  /* geser ke detik ke-2, sekali per putaran, hanya selagi lagu
-     memang diminta berbunyi */
+  /* geser ke detik ke-2, sekali per putaran, HANYA setelah pemutar
+     terkonfirmasi berbunyi (state 1) — tidak ada seek cadangan
+     berdasarkan waktu, karena seek sebelum berbunyi itulah yang
+     mematikan lagu */
   function seekToMusicStart(){
     if(musicSeekDone||!musicWanted) return;
     musicSeekDone=true;
-    clearTimeout(seekTimer); seekTimer=null;
     ytCommand('seekTo',[musicStart,true]);
   }
-  function scheduleSeekFallback(){
-    if(musicSeekDone||seekTimer) return;
-    seekTimer=setTimeout(function(){
-      seekTimer=null;
-      /* state 2 = dijeda tamu; selain itu lagu sedang berbunyi /
-         buffering, aman digeser. Bila putar sempat ditahan browser,
-         posisi berhenti di detik ke-2 dan ketukan tombol musik
-         berikutnya langsung memutar dari sana. */
-      if(ytState!==2) seekToMusicStart();
-    },1200);
+  /* kirim perintah putar; aman dikirim berulang-ulang */
+  function ensurePlaying(){
+    ytListen();
+    ytCommand('setVolume',[65]);
+    ytCommand('playVideo');
+  }
+  function stopPlayRetry(){
+    if(playRetryTimer){ clearInterval(playRetryTimer); playRetryTimer=null; }
+  }
+  /* Ulangi perintah putar sampai pemutar benar-benar berbunyi.
+     Satu perintah saja tidak cukup: perintah yang dikirim sebelum
+     jabat tangan API selesai, sebelum iframe selesai dimuat (iframe
+     ada di bagian paling bawah halaman), atau selagi pemutar
+     buffering bisa hilang begitu saja. Dulu percobaan ulangnya hanya
+     sekali dan justru dilewati saat buffering, jadi lagu diam. */
+  function retryUntilPlaying(){
+    stopPlayRetry();
+    var attempts=0;
+    playRetryTimer=setInterval(function(){
+      attempts++;
+      if(!musicWanted||ytState===1){ stopPlayRetry(); return; }
+      if(attempts>18){
+        /* browser menahan putar-otomatis: kembalikan ikon ke "putar"
+           supaya tamu cukup menekan tombol musik sekali lagi;
+           keinginan memutar tidak dibatalkan, jadi pemutar yang baru
+           siap sesudah itu tetap mulai berbunyi */
+        stopPlayRetry();
+        if(musicPlaying&&ytState!==1){ musicPlaying=false; setMusicBtn(); }
+        return;
+      }
+      ensurePlaying();
+    },600);
+  }
+  /* jabat tangan dengan pemutar sejak halaman dibuka, selagi cover
+     masih tampil, supaya perintah putar dari ketukan "Buka Undangan"
+     langsung diterima */
+  function listenUntilReady(){
+    if(listenTimer||ytReady) return;
+    var attempts=0;
+    ytListen();
+    listenTimer=setInterval(function(){
+      attempts++;
+      if(ytReady||attempts>20){
+        clearInterval(listenTimer); listenTimer=null; return;
+      }
+      ytListen();
+    },700);
   }
   if(ytFrame){
     ytFrame.addEventListener('load',function(){
-      ytListen();
-      ytCommand('setVolume',[65]);
-      if(musicWanted){ ytCommand('playVideo'); scheduleSeekFallback(); }
+      listenUntilReady();
+      if(musicWanted){ ensurePlaying(); retryUntilPlaying(); }
     });
+    listenUntilReady();
   }
   /* sinkronkan tombol dengan keadaan pemutar yang sebenarnya */
   window.addEventListener('message',function(e){
@@ -1277,32 +1337,35 @@
     var data=e.data;
     if(typeof data==='string'){ try{ data=JSON.parse(data); }catch(err){ return; } }
     if(!data) return;
+    ytReady=true;
     if(data.event==='onReady'){
       ytCommand('setVolume',[65]);
-      if(musicWanted){ ytCommand('playVideo'); scheduleSeekFallback(); }
+      if(musicWanted){ ensurePlaying(); retryUntilPlaying(); }
     }
     if(data.event==='onStateChange'){
       ytState=data.info;
       if(data.info===1){
         musicStarted=true; musicPlaying=true; musicWanted=true; setMusicBtn();
+        stopPlayRetry();
         seekToMusicStart();
       }
       else if(data.info===2){
         musicPlaying=false;
-        if(musicStarted) musicWanted=false;
+        if(musicStarted){ musicWanted=false; stopPlayRetry(); }
         setMusicBtn();
       }
       else if(data.info===0 && musicWanted){
         /* lagu habis: putar lagi dulu, geser ke detik ke-2 begitu
            berbunyi (state 1), jangan seek+play pada tick yang sama */
         musicSeekDone=false;
-        ytCommand('playVideo'); scheduleSeekFallback();
+        ensurePlaying(); retryUntilPlaying();
       }
     }
     if(data.event==='infoDelivery' && data.info){
       if(typeof data.info.playerState==='number') ytState=data.info.playerState;
       if(ytState===1 && !musicPlaying){
         musicStarted=true; musicPlaying=true; musicWanted=true; setMusicBtn();
+        stopPlayRetry();
         seekToMusicStart();
       }
       /* loop bawaan pemutar kembali ke detik 0; cegat sesaat sebelum
@@ -1323,32 +1386,15 @@
   }
   function startMusic(){
     musicWanted=true; musicPlaying=true; setMusicBtn();
-    ytListen(); ytCommand('setVolume',[65]);
     /* putar dulu; pemotongan 2 detik dilakukan seekToMusicStart()
-       begitu lagu berbunyi. Jeda/lanjut tidak mengulang seek karena
-       musicSeekDone tetap true. */
-    ytCommand('playVideo');
-    scheduleSeekFallback();
-    var attempt=++playAttempt;
-    /* perintah putar yang sempat hilang dikirim sekali lagi */
-    setTimeout(function(){
-      if(attempt===playAttempt && musicWanted && ytState!==1 && ytState!==3){
-        ytListen(); ytCommand('playVideo'); scheduleSeekFallback();
-      }
-    },2500);
-    /* bila browser menahan putar-otomatis, kembalikan ikon ke "putar"
-       supaya tamu cukup menekan tombol musik sekali lagi; keinginan
-       memutar tidak dibatalkan, jadi pemutar yang baru siap sesudah
-       itu tetap mulai berbunyi */
-    setTimeout(function(){
-      if(attempt===playAttempt && musicPlaying && ytState!==1 && ytState!==3){
-        musicPlaying=false; setMusicBtn();
-      }
-    },5000);
+       begitu lagu terkonfirmasi berbunyi. Jeda/lanjut tidak
+       mengulang seek karena musicSeekDone tetap true. */
+    ensurePlaying();
+    retryUntilPlaying();
   }
   function pauseMusic(){
     musicWanted=false; musicPlaying=false; setMusicBtn();
-    clearTimeout(seekTimer); seekTimer=null;
+    stopPlayRetry();
     ytCommand('pauseVideo');
   }
   musicBtn.addEventListener('click',function(){
@@ -1363,7 +1409,6 @@
       resumeOnVisible=false; startMusic();
     }
   });
-
   /* bunyi klik lembut (disintesis, terpisah dari lagu) */
   function ensureAudio(){
     if(actx) return actx;
