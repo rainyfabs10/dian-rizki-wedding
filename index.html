@@ -258,7 +258,9 @@
   .closing .over{position:absolute; z-index:2; left:0; right:0; bottom:0; color:#fff; padding:0 30px 24px; text-align:center; text-shadow:0 1px 3px rgba(63,79,56,.75),0 2px 16px rgba(63,79,56,.65)}
   .closing .over p{margin:0}
   .closing .over .script{font-size:3.2rem; line-height:1.1; margin-top:4px}
-  .closing .body{padding:52px 30px 110px}
+  /* ruang bawah secukupnya supaya isi penutup tidak tertutup
+     bar navigasi bawah yang pakem fixed */
+  .closing .body{padding:52px 30px calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .monogram{width:74px; height:74px; margin:0 auto 18px; border:1px solid var(--gold); border-radius:50%;
     display:flex; align-items:center; justify-content:center; font-family:"Great Vibes",cursive; font-size:1.7rem; color:var(--pink-deep);
     box-shadow:inset 0 0 0 4px var(--cream),inset 0 0 0 5px var(--gold-soft)}
@@ -323,12 +325,20 @@
   .music-credit a:hover{text-decoration:underline}
   .music-sub{font-size:.78rem; color:var(--muted); margin:2px 0 0}
 
-  /* bottom nav */
-  .bottom-nav{position:fixed; z-index:50; bottom:0; left:50%; transform:translate(-50%,110%);
-    width:min(480px,100%); display:flex; background:rgba(255,253,247,.94); backdrop-filter:blur(10px);
-    border-top:1px solid var(--line); transition:transform .45s ease,background-color .45s ease,border-color .45s ease;
+  /* bottom nav: pakem menempel di bawah layar. Fixed bottom:0
+     kiri-kanan 0, tanpa transform dan tanpa animasi geser
+     sembunyi-muncul, dan tanpa backdrop-filter (blur di atas
+     konten yang sedang di-scroll membuat bar fixed di browser
+     HP ikut tertinggal/bergetar mengikuti scroll). Bar muncul
+     setelah undangan dibuka, langsung tampil di tempatnya, jadi
+     posisinya tidak pernah bergerak saat scroll; latar dibuat nyaris pekat
+     dengan warna yang sama menggantikan efek blur. */
+  .bottom-nav{position:fixed; z-index:50; bottom:0; left:0; right:0; margin:0 auto;
+    transform:none; display:none;
+    width:min(480px,100%); background:rgba(255,253,247,.98);
+    border-top:1px solid var(--line); transition:background-color .45s ease,border-color .45s ease;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  body.opened .bottom-nav{transform:translate(-50%,0)}
+  body.opened .bottom-nav{display:flex}
   .bottom-nav a{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
     padding:10px 0 9px; text-decoration:none; color:var(--sage-deep); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase}
   .bottom-nav a:hover{color:var(--pink-deep)}
@@ -635,17 +645,23 @@
   .column,section,.wish-item,.music-card,input,select,textarea,.qris-panel{
     transition:background-color .45s ease,border-color .45s ease,color .45s ease}
   body{transition:background-color .45s ease}
+  /* tombol Gelap/Terang: lingkaran kecil ikon saja (bulan di mode
+     terang, matahari di mode gelap) tanpa tulisan, pakem fixed di
+     kanan atas — tanpa transform dan tanpa backdrop-filter, sama
+     seperti bar bawah, supaya tidak ikut bergeser/bergetar saat
+     halaman di-scroll. Lingkaran 44px supaya tetap mudah diketuk
+     walau ikonnya kecil. */
   .theme-btn{position:fixed; z-index:56; top:calc(14px + env(safe-area-inset-top,0px));
-    right:max(14px,calc(50% - 226px)); display:inline-flex; align-items:center; gap:8px;
-    min-height:44px; padding:9px 18px 9px 14px; border-radius:999px;
-    border:1px solid rgba(176,148,104,.65); background:rgba(255,253,247,.88);
-    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-    color:#7d653c; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; font-weight:500;
+    right:max(14px,calc(50% - 226px)); transform:none;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:44px; height:44px; min-height:44px; padding:0; border-radius:50%;
+    border:1px solid rgba(176,148,104,.65); background:rgba(255,253,247,.96);
+    color:#7d653c;
     box-shadow:0 10px 24px rgba(63,54,38,.28);
     transition:background-color .45s ease,color .45s ease,border-color .45s ease}
-  .theme-btn svg{width:19px; height:19px; flex:none}
+  .theme-btn svg{width:20px; height:20px; flex:none}
   .theme-btn .icon-sun{display:none}
-  html[data-theme="dark"] .theme-btn{background:rgba(38,41,34,.88); color:#d3bc8d;
+  html[data-theme="dark"] .theme-btn{background:rgba(38,41,34,.96); color:#d3bc8d;
     border-color:rgba(211,188,141,.55); box-shadow:0 10px 24px rgba(0,0,0,.45)}
   html[data-theme="dark"] .theme-btn .icon-moon{display:none}
   html[data-theme="dark"] .theme-btn .icon-sun{display:block}
@@ -701,7 +717,7 @@
   html[data-theme="dark"] .wish-btn.delete:hover{background:#8f5263; color:#fff}
   html[data-theme="dark"] .wish-btn.delete.solid{background:#8f5263; color:#fff}
   html[data-theme="dark"] .toast{background:#46543c; color:#f2ecdd}
-  html[data-theme="dark"] .bottom-nav{background:rgba(30,32,27,.94)}
+  html[data-theme="dark"] .bottom-nav{background:rgba(30,32,27,.98)}
   html[data-theme="dark"] .lightbox{background:rgba(18,20,16,.97)}
   html[data-theme="dark"] .lb-btn{background:rgba(40,43,36,.9); border-color:rgba(183,200,163,.4); color:#b7c8a3}
   html[data-theme="dark"] .music-btn{background:radial-gradient(circle at 35% 32%,#cda3ab,#96586a 62%,#6e4250)}
@@ -1251,7 +1267,6 @@
         aria-label="Aktifkan mode gelap" title="Mode gelap / terang">
   <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>
   <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
-  <span id="themeLabel">Gelap</span>
 </button>
 
 <nav class="bottom-nav" aria-label="Navigasi undangan">
@@ -1294,7 +1309,6 @@
      menekan tombol di pojok kanan atas untuk beralih ke gelap dan
      menekan lagi untuk kembali terang */
   var themeBtn=document.getElementById('themeBtn');
-  var themeLabel=document.getElementById('themeLabel');
   var colorSchemeMeta=document.querySelector('meta[name="color-scheme"]');
   themeBtn.addEventListener('click',function(){
     var dark=document.documentElement.getAttribute('data-theme')!=='dark';
@@ -1302,7 +1316,6 @@
     else document.documentElement.removeAttribute('data-theme');
     themeBtn.setAttribute('aria-pressed',dark?'true':'false');
     themeBtn.setAttribute('aria-label',dark?'Aktifkan mode terang':'Aktifkan mode gelap');
-    themeLabel.textContent=dark?'Terang':'Gelap';
     if(colorSchemeMeta) colorSchemeMeta.setAttribute('content',dark?'dark':'light');
   });
 
