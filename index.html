@@ -12,10 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Amiri&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --cream:#faf5ec; --paper:#fffdf7; --ink:#3e382e; --muted:#7a6f5e;
+    --cream:#faf5ec; --paper:#fffdf7; --ink:#3e382e; --muted:#7a6f5e; --body-soft:#574d3d;
     --sage:#7d8c6f; --sage-deep:#3f4f38; --sage-soft:#e6ead9;
-    --pink:#c75d74; --pink-deep:#a8435c; --pink-soft:#f6e0e1;
-    --gold:#b08d4f; --gold-soft:#e8d9b8; --line:#e3d5ba;
+    --pink:#c08f9a; --pink-deep:#96586a; --pink-soft:#f3e3e1;
+    --gold:#b09468; --gold-deep:#7d653c; --gold-soft:#e2d2ac; --line:#e0d0b4;
+    color-scheme:light;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -56,9 +57,9 @@
   .cover-bottom::before{background:radial-gradient(ellipse closest-side at 50% 54%,rgba(38,48,33,.28),rgba(38,48,33,.12) 58%,rgba(38,48,33,0) 82%)}
   .cover-top{padding-top:max(44px,env(safe-area-inset-top,0px));
     text-shadow:0 1px 3px rgba(31,40,27,.7),0 2px 16px rgba(31,40,27,.6)}
-  .cover-top .kicker{color:#ffefc4; font-weight:600}
+  .cover-top .kicker{color:#ecdcba; font-weight:600}
   .cover-names{font-size:clamp(3.4rem,15vw,4.6rem); line-height:1.08; margin:6px 0 2px}
-  .cover-names .amp{font-size:.62em; color:#f0c9cf}
+  .cover-names .amp{font-size:.62em; color:#ecd6d8}
   .cover-date{letter-spacing:.42em; font-size:.85rem; font-weight:600; color:#fff; margin-top:8px; text-indent:.42em}
   .cover-bottom{margin-top:auto; padding-bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .guest-label{font-size:.82rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#fff;
@@ -67,7 +68,7 @@
     text-shadow:0 1px 3px rgba(31,40,27,.75),0 2px 16px rgba(31,40,27,.65)}
   .btn-open{
     display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(255,255,255,.65);
-    background:linear-gradient(180deg,#c9a45f,#b08d4f); color:#fff; border-radius:999px;
+    background:linear-gradient(180deg,#b09468,#9a7f52); color:#fff; border-radius:999px;
     padding:13px 34px; font-size:.95rem; letter-spacing:.12em; text-transform:uppercase; font-weight:500;
     box-shadow:0 10px 26px rgba(0,0,0,.35); transition:transform .25s ease, box-shadow .25s ease;
   }
@@ -78,12 +79,12 @@
   section{position:relative; padding:64px 30px; text-align:center; overflow:hidden}
   section + section{border-top:1px solid var(--line)}
   .pattern::before{content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d9c69c' stroke-width='1'%3E%3Ccircle cx='36' cy='18' r='15'/%3E%3Ccircle cx='36' cy='54' r='15'/%3E%3Ccircle cx='18' cy='36' r='15'/%3E%3Ccircle cx='54' cy='36' r='15'/%3E%3C/g%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d3bf9c' stroke-width='1'%3E%3Ccircle cx='36' cy='18' r='15'/%3E%3Ccircle cx='36' cy='54' r='15'/%3E%3Ccircle cx='18' cy='36' r='15'/%3E%3Ccircle cx='54' cy='36' r='15'/%3E%3C/g%3E%3C/svg%3E");
     background-size:72px 72px}
   section>*{position:relative}
   h2.title{font-family:"Great Vibes",cursive; font-weight:400; font-size:2.9rem; color:var(--sage-deep); margin:6px 0 10px; line-height:1.1}
-  .lede{font-family:"Cormorant Garamond",serif; font-size:1.14rem; line-height:1.75; color:#574d3d; margin:0 auto; max-width:380px}
-  .orn{display:flex; align-items:center; justify-content:center; gap:12px; margin:18px auto; color:var(--gold)}
+  .lede{font-family:"Cormorant Garamond",serif; font-size:1.14rem; line-height:1.75; color:var(--body-soft); margin:0 auto; max-width:380px}
+  .orn{display:flex; align-items:center; justify-content:center; gap:12px; margin:18px auto; color:var(--gold-deep)}
   .orn::before,.orn::after{content:""; height:1px; width:64px; background:linear-gradient(90deg,transparent,var(--gold))}
   .orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
   .bismillah{font-family:"Amiri",serif; font-size:1.9rem; color:var(--sage-deep); margin:0 0 14px; line-height:1.6}
@@ -100,9 +101,9 @@
   .person .arch img{object-position:center 22%}
   .person h3{font-family:"Great Vibes",cursive; font-weight:400; font-size:2.7rem; color:var(--pink-deep); margin:0; line-height:1.1}
   .person .full{font-family:"Cormorant Garamond",serif; font-size:1.3rem; font-weight:600; letter-spacing:.06em; margin:2px 0 12px}
-  .person p{margin:0 auto; max-width:340px; line-height:1.75; color:#574d3d; font-size:.98rem}
+  .person p{margin:0 auto; max-width:340px; line-height:1.75; color:var(--body-soft); font-size:.98rem}
   .person .parents{font-family:"Cormorant Garamond",serif; font-size:1.12rem; font-weight:600; color:var(--ink)}
-  .amp-big{font-family:"Great Vibes",cursive; font-size:3rem; color:var(--gold); margin:26px 0 0; line-height:1}
+  .amp-big{font-family:"Great Vibes",cursive; font-size:3rem; color:var(--gold-deep); margin:26px 0 0; line-height:1}
   .draft-note{display:inline-block; margin-top:10px; font-size:.78rem; letter-spacing:.06em; color:var(--pink-deep);
     background:var(--pink-soft); border:1px dashed var(--pink); border-radius:999px; padding:5px 14px}
 
@@ -126,13 +127,13 @@
   .event-card h3{font-family:"Great Vibes",cursive; font-weight:400; font-size:2.5rem; color:var(--sage-deep); margin:0 0 6px}
   .event-day{letter-spacing:.3em; text-transform:uppercase; font-size:.8rem; color:var(--pink-deep); font-weight:500}
   .event-date{font-family:"Cormorant Garamond",serif; font-size:2rem; font-weight:600; margin:6px 0 2px}
-  .event-time{font-size:1.02rem; color:#574d3d}
+  .event-time{font-size:1.02rem; color:var(--body-soft)}
   .event-place{margin:16px auto 0; max-width:320px; line-height:1.7; color:var(--muted); font-size:.94rem}
   .event-landmark{margin:6px auto 0; max-width:320px; line-height:1.6; color:var(--pink-deep); font-size:.88rem; font-style:italic}
   .cover-top .kicker{text-transform:none; letter-spacing:.18em; font-size:.92rem}
   .date-row{display:flex; align-items:center; justify-content:center; gap:18px; margin:20px 0 4px}
   .date-row .num{font-family:"Cormorant Garamond",serif; font-size:4.4rem; font-weight:600; line-height:1; color:var(--pink-deep)}
-  .date-row .side{text-align:left; letter-spacing:.18em; text-transform:uppercase; font-size:.8rem; line-height:1.9; color:#574d3d}
+  .date-row .side{text-align:left; letter-spacing:.18em; text-transform:uppercase; font-size:.8rem; line-height:1.9; color:var(--body-soft)}
   .date-row .bar{width:1px; align-self:stretch; background:var(--gold)}
 
   /* galeri */
@@ -159,12 +160,14 @@
   .gift-recipient{font-family:"Cormorant Garamond",serif; font-size:1.65rem; font-weight:600; line-height:1.25; margin:10px 0 4px}
   .gift-address{font-style:normal; font-size:1.02rem; line-height:1.65; color:var(--ink)}
   .gift-address-note{color:var(--muted); font-size:.9rem; line-height:1.6; margin:8px auto 16px; max-width:320px}
-  .copy-btn{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--gold); color:#8a6d35;
-    background:#fbf4e2; border-radius:999px; padding:10px 24px; font-size:.84rem; letter-spacing:.08em; text-transform:uppercase; font-weight:500}
+  .copy-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:164px;
+    border:1px solid var(--gold); color:var(--gold-deep);
+    background:#f7efe0; border-radius:999px; padding:10px 24px; font-size:.84rem; letter-spacing:.08em; text-transform:uppercase; font-weight:500;
+    transition:background .3s ease,color .3s ease,border-color .3s ease}
   .copy-btn:hover{background:var(--gold); color:#fff}
   .qris-card{position:relative; padding:8px; border-radius:26px; margin:26px 0 8px;
     background:linear-gradient(150deg,var(--pink),var(--gold) 55%,var(--sage));
-    box-shadow:0 24px 44px rgba(168,67,92,.28)}
+    box-shadow:0 24px 44px rgba(143,82,99,.26)}
   .qris-inner{background:#fff; border-radius:19px; padding:28px 24px 24px}
   .qris-head{display:flex; align-items:baseline; justify-content:center; gap:12px}
   .qris-head .logo{font-size:1.7rem; font-weight:600; letter-spacing:.14em; color:#1c1c1c}
@@ -212,8 +215,8 @@
     padding:4px 13px; font-size:.78rem; font-weight:500; line-height:1.5}
   .wish-badge.absent{background:var(--pink-soft); color:var(--pink-deep)}
   .wish-badge.unsure{background:#f3e8cd; color:#7a5c22}
-  .wish-badge.guests{background:#fbf4e2; color:#8a6d35}
-  .wish-text{margin:12px 0 0; line-height:1.72; color:#574d3d; font-size:.98rem;
+  .wish-badge.guests{background:#f7efe0; color:#7d653c}
+  .wish-text{margin:12px 0 0; line-height:1.72; color:var(--body-soft); font-size:.98rem;
     white-space:pre-wrap; overflow-wrap:anywhere}
   /* edit & hapus ucapan sendiri (terikat token link tamu) */
   .wish-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;
@@ -304,13 +307,13 @@
     border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center;
     text-align:center; color:#5d4a3c;
     background:radial-gradient(circle at 42% 34%,#f6e9d2,#ecd8bd 68%,#e2c9a6);
-    box-shadow:inset 0 0 0 1px rgba(176,141,79,.35), 0 1px 3px rgba(84,54,66,.25)}
+    box-shadow:inset 0 0 0 1px rgba(176,148,104,.35), 0 1px 3px rgba(84,54,66,.25)}
   .vinyl-label span{position:relative; z-index:1; display:block; line-height:1.15}
   .vinyl-artist{font-family:"Cormorant Garamond",serif; font-size:5.5px; font-weight:600; letter-spacing:.06em}
   .vinyl-title{font-family:"Great Vibes",cursive; font-size:8.5px; line-height:1.1; white-space:nowrap; margin:1px 0}
   .vinyl-genre{font-family:"Cormorant Garamond",serif; font-size:4.5px; letter-spacing:.04em; color:#7a6552}
   .vinyl-hole{position:absolute; left:50%; top:50%; width:4px; height:4px; border-radius:50%;
-    transform:translate(-50%,-50%); background:#c9a45f;
+    transform:translate(-50%,-50%); background:#b09468;
     box-shadow:inset 0 0 1px rgba(90,64,20,.8)}
   /* lengan pemutar (tonearm) emas di atas piringan, diam seperti aslinya */
   .vinyl-arm{position:absolute; inset:0; z-index:2; width:132px; height:132px; pointer-events:none;
@@ -323,7 +326,7 @@
   /* bottom nav */
   .bottom-nav{position:fixed; z-index:50; bottom:0; left:50%; transform:translate(-50%,110%);
     width:min(480px,100%); display:flex; background:rgba(255,253,247,.94); backdrop-filter:blur(10px);
-    border-top:1px solid var(--line); transition:transform .45s ease;
+    border-top:1px solid var(--line); transition:transform .45s ease,background-color .45s ease,border-color .45s ease;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   body.opened .bottom-nav{transform:translate(-50%,0)}
   .bottom-nav a{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
@@ -347,9 +350,9 @@
   @keyframes fadeUp{from{opacity:0; transform:translateY(26px)}to{opacity:1; transform:none}}
   @keyframes fadeDown{from{opacity:0; transform:translateY(-22px)}to{opacity:1; transform:none}}
   @keyframes spreadIn{from{opacity:0; letter-spacing:.9em}to{opacity:1; letter-spacing:.42em}}
-  @keyframes pulseRing{0%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 0 rgba(232,217,184,.65)}
-    70%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 18px rgba(232,217,184,0)}
-    100%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 0 rgba(232,217,184,0)}}
+  @keyframes pulseRing{0%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 0 rgba(226,210,172,.65)}
+    70%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 18px rgba(226,210,172,0)}
+    100%{box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 0 0 rgba(226,210,172,0)}}
   @keyframes petalFall{
     0%{transform:translate3d(0,-6vh,0) rotate(0deg)}
     25%{transform:translate3d(var(--sway),26vh,0) rotate(140deg)}
@@ -372,18 +375,15 @@
   .guest-label{animation:fadeUp 1s 1.15s ease both}
   .guest-name{animation:fadeUp 1s 1.3s ease both}
   .btn-open{position:relative; overflow:hidden; animation:fadeUp 1s 1.5s ease both,pulseRing 2.6s 2.6s ease-out infinite}
-  .btn-open::after{content:""; position:absolute; top:0; bottom:0; left:-70%; width:45%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
-    transform:skewX(-18deg); animation:shineSweep 3.4s 2.8s ease-in-out infinite}
   .cover-note{animation:fadeUp 1s 1.75s ease both}
 
   /* kelopak bougainvillea jatuh */
   .petals{position:fixed; inset:0; z-index:40; pointer-events:none; overflow:hidden}
   .petal{position:absolute; top:-4vh; border-radius:85% 6% 85% 6%;
-    background:linear-gradient(135deg,rgba(246,199,209,.95),rgba(199,93,116,.75));
-    box-shadow:inset 0 0 4px rgba(168,67,92,.35); opacity:0;
+    background:linear-gradient(135deg,rgba(233,208,211,.95),rgba(192,143,154,.75));
+    box-shadow:inset 0 0 4px rgba(143,82,99,.32); opacity:0;
     animation:petalFall linear infinite; will-change:transform,opacity}
-  .petal.gold{background:linear-gradient(135deg,rgba(240,222,178,.95),rgba(176,141,79,.7))}
+  .petal.gold{background:linear-gradient(135deg,rgba(230,214,178,.95),rgba(176,148,104,.7))}
   .petal.sage{background:linear-gradient(135deg,rgba(205,219,188,.95),rgba(125,140,111,.7))}
 
   /* muncul saat di-scroll (hanya bila JS aktif) */
@@ -400,7 +400,7 @@
   .orn svg{animation:heartBeat 2.4s ease-in-out infinite}
   .amp-big{animation:heartBeat 3s ease-in-out infinite}
   .qris-card{background-size:220% 220%; animation:gradMove 9s ease infinite}
-  .event-card,.gift-card{transition:transform .35s ease,box-shadow .35s ease}
+  .event-card,.gift-card{transition:transform .35s ease,box-shadow .35s ease,background-color .45s ease,border-color .45s ease}
   .event-card:hover,.gift-card:hover{transform:translateY(-4px); box-shadow:0 22px 40px rgba(90,74,45,.18)}
   .count b.tick{animation:popSec .45s ease}
   .lightbox.show img{animation:lbIn .4s cubic-bezier(.22,.8,.32,1)}
@@ -412,7 +412,7 @@
   button,a.btn,.copy-btn{position:relative; overflow:hidden}
   .gallery button{overflow:hidden}
   .ripple{position:absolute; border-radius:50%; pointer-events:none;
-    background:radial-gradient(circle,rgba(199,93,116,.35) 0%,rgba(199,93,116,0) 70%);
+    background:radial-gradient(circle,rgba(192,143,154,.35) 0%,rgba(192,143,154,0) 70%);
     transform:scale(0); animation:rippleOut .65s ease-out forwards}
 
   /* tombol musik melayang */
@@ -420,8 +420,8 @@
     bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     width:52px; height:52px; min-height:52px; border-radius:50%;
     border:1px solid rgba(255,255,255,.7); color:#fff;
-    background:radial-gradient(circle at 35% 32%,#d98a9c,var(--pink-deep) 62%,#7e2f44);
-    box-shadow:0 12px 26px rgba(126,47,68,.45);
+    background:radial-gradient(circle at 35% 32%,#cda3ab,var(--pink-deep) 62%,#7d4a56);
+    box-shadow:0 12px 26px rgba(125,74,86,.42);
     display:none; align-items:center; justify-content:center}
   body.opened .music-btn{display:flex; animation:fadeUp .5s cubic-bezier(.22,.8,.32,1) both}
   .music-btn svg{width:24px; height:24px}
@@ -459,29 +459,29 @@
   /* dekorasi cover tetap di sudut, tapi di bawah tulisan */
   .cover .floral{z-index:2}
   .cover-frame{position:absolute; inset:14px; z-index:3; pointer-events:none;
-    border:1px solid rgba(232,217,184,.75); border-radius:22px;
-    box-shadow:inset 0 0 0 5px rgba(255,255,255,.06), inset 0 0 0 6px rgba(232,217,184,.35)}
-  .cover-names{text-shadow:none; background:linear-gradient(100deg,#fff 18%,#f0d69c 42%,#fff 58%,#f0bcc6 78%,#fff);
+    border:1px solid rgba(226,210,172,.75); border-radius:22px;
+    box-shadow:inset 0 0 0 5px rgba(255,255,255,.06), inset 0 0 0 6px rgba(226,210,172,.35)}
+  .cover-names{text-shadow:none; background:linear-gradient(100deg,#fff 18%,#e9d6ae 42%,#fff 58%,#ecd2d4 78%,#fff);
     background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
-    animation:fadeUp 1.25s .4s cubic-bezier(.22,.8,.32,1) both, goldShine 7s 2s ease-in-out infinite;
+    animation:fadeUp 1.25s .4s cubic-bezier(.22,.8,.32,1) both;
     filter:drop-shadow(0 1px 2px rgba(31,40,27,.65)) drop-shadow(0 3px 14px rgba(31,40,27,.55))}
   .cover-names .amp{color:transparent}
   @keyframes goldShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
   .seal{position:relative; z-index:2; width:104px; height:104px; margin:14px auto 0;
     filter:drop-shadow(0 1px 6px rgba(31,40,27,.65))}
   .seal .ring{position:absolute; inset:0; animation:spinSlow 30s linear infinite}
-  .seal .ring text{font-family:"Jost",sans-serif; font-size:10.5px; font-weight:600; letter-spacing:3.2px; fill:#ffefc4}
+  .seal .ring text{font-family:"Jost",sans-serif; font-size:10.5px; font-weight:600; letter-spacing:3.2px; fill:#ecdcba}
   .seal .heart{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
     font-family:"Great Vibes",cursive; font-size:1.55rem; color:#fff; text-shadow:0 1px 3px rgba(31,40,27,.8),0 1px 12px rgba(31,40,27,.7)}
   .sparkles{position:fixed; inset:0; z-index:41; pointer-events:none; overflow:hidden}
-  .spark{position:absolute; border-radius:50%; background:radial-gradient(circle,#fff8e1 0%,rgba(232,217,184,0) 70%);
+  .spark{position:absolute; border-radius:50%; background:radial-gradient(circle,#fff8e1 0%,rgba(226,210,172,0) 70%);
     animation:twinkle ease-in-out infinite}
   @keyframes twinkle{0%,100%{opacity:0; transform:scale(.4)}50%{opacity:.95; transform:scale(1.15)}}
   .garland{display:block; width:min(340px,86%); margin:0 auto; pointer-events:none}
   .title{background:linear-gradient(100deg,var(--sage-deep),#6d7f57 45%,var(--pink-deep));
     -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 .12em .08em}
   .count div{background:linear-gradient(160deg,#54663f,var(--sage-deep) 55%,#2f3d29);
-    border:1px solid rgba(232,217,184,.55); box-shadow:0 14px 28px rgba(63,79,56,.35), inset 0 1px 0 rgba(255,255,255,.25)}
+    border:1px solid rgba(226,210,172,.55); box-shadow:0 14px 28px rgba(63,79,56,.35), inset 0 1px 0 rgba(255,255,255,.25)}
   .count b{color:#f6ecd2}
   /* kolase trio pembuka */
   .trio{display:flex; align-items:flex-end; justify-content:center; gap:12px; margin:34px auto 6px; max-width:420px}
@@ -505,9 +505,9 @@
   /* tombol lokasi: pin memantul + gelombang + garis rute */
   .event-card .map-btn{overflow:visible}
   .map-btn{position:relative; margin-top:20px; padding:13px 30px 13px 24px; overflow:visible;
-    background:linear-gradient(180deg,#c75d74,var(--pink-deep)); border:1px solid #e5a7b4; color:#fff;
-    box-shadow:0 14px 28px rgba(168,67,92,.38)}
-  .map-btn:hover{background:linear-gradient(180deg,#b04a63,#93394f); color:#fff}
+    background:linear-gradient(180deg,#b3818d,var(--pink-deep)); border:1px solid #d9bcc0; color:#fff;
+    box-shadow:0 14px 28px rgba(143,82,99,.34)}
+  .map-btn:hover{background:linear-gradient(180deg,#a06a76,#85495c); color:#fff}
   .map-btn .pin-wrap{position:relative; width:22px; height:26px; flex:none}
   .map-btn .pin{position:absolute; left:0; top:0; width:22px; height:22px; color:#fff;
     animation:pinBounce 1.5s ease-in-out infinite; filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
@@ -537,13 +537,13 @@
     stroke-dasharray:.1 11; opacity:.85; animation:routeFlow 1.15s linear infinite}
   @keyframes routeFlow{to{stroke-dashoffset:-11.1}}
   .route-traveler{fill:#fffdf7; stroke:var(--pink-deep); stroke-width:3.2;
-    filter:drop-shadow(0 2px 4px rgba(126,47,68,.45))}
+    filter:drop-shadow(0 2px 4px rgba(125,74,86,.42))}
   .route-trail{fill:var(--pink)}
   .route-label{font-family:"Jost",sans-serif; font-size:10.5px; font-weight:600; letter-spacing:.14em;
     text-transform:uppercase; fill:var(--sage-deep); paint-order:stroke; stroke:#f4efdd; stroke-width:3.5}
   .route-label.dest{fill:var(--pink-deep)}
   .route-pin{transform-box:fill-box; transform-origin:50% 100%; animation:routePin 1.6s ease-in-out infinite;
-    filter:drop-shadow(0 4px 4px rgba(126,47,68,.35))}
+    filter:drop-shadow(0 4px 4px rgba(125,74,86,.35))}
   @keyframes routePin{0%,100%{transform:translate(300px,42px) translateY(0)}38%{transform:translate(300px,42px) translateY(-7px)}56%{transform:translate(300px,42px) translateY(1px) scaleY(.94)}72%{transform:translate(300px,42px) translateY(-3px)}}
   .route-ring{fill:none; stroke:var(--sage); stroke-width:1.8; opacity:0;
     transform-box:fill-box; transform-origin:center; animation:routeRing 2.2s ease-out infinite}
@@ -567,13 +567,13 @@
       radial-gradient(circle,var(--gold) 1.6px,transparent 1.8px) right top/6px 26px repeat-y}
   .gallery button::before{content:""; position:absolute; inset:7px; z-index:1; pointer-events:none;
     border:1px solid rgba(255,253,247,.8); border-radius:10px;
-    box-shadow:inset 0 0 0 1px rgba(176,141,79,.35)}
+    box-shadow:inset 0 0 0 1px rgba(176,148,104,.35)}
   .gallery button::after{z-index:2}
-  .cover-flourish{display:flex; align-items:center; justify-content:center; gap:10px; margin:2px auto 16px; color:#e8d9b8}
+  .cover-flourish{display:flex; align-items:center; justify-content:center; gap:10px; margin:2px auto 16px; color:#e2d2ac}
   .cover-flourish::before,.cover-flourish::after{content:""; height:1px; width:58px;
-    background:linear-gradient(90deg,transparent,#e8d9b8)}
-  .cover-flourish::after{background:linear-gradient(90deg,#e8d9b8,transparent)}
-  .cover-flourish span{width:7px; height:7px; background:#e8d9b8; transform:rotate(45deg)}
+    background:linear-gradient(90deg,transparent,#e2d2ac)}
+  .cover-flourish::after{background:linear-gradient(90deg,#e2d2ac,transparent)}
+  .cover-flourish span{width:7px; height:7px; background:#e2d2ac; transform:rotate(45deg)}
   .event-card .garland{width:252px}
   .gift-card{position:relative; overflow:hidden}
   .gift-card::before{content:""; position:absolute; top:0; left:0; right:0; height:5px;
@@ -588,7 +588,7 @@
     background:linear-gradient(180deg,rgba(63,79,56,.04),rgba(63,79,56,0) 42%,rgba(63,79,56,0) 62%,rgba(63,79,56,.14))}
   .verse .reveal{background:rgba(255,253,247,.66);
     -webkit-backdrop-filter:blur(8px) saturate(1.06); backdrop-filter:blur(8px) saturate(1.06);
-    border:1px solid rgba(232,217,184,.7); border-radius:24px; padding:30px 24px 32px;
+    border:1px solid rgba(226,210,172,.7); border-radius:24px; padding:30px 24px 32px;
     box-shadow:0 18px 38px rgba(63,79,56,.18)}
   /* galeri lebih hidup */
   .gallery button{position:relative; border:1px solid var(--gold-soft);
@@ -608,34 +608,113 @@
     .anim .event-card:not(.in) .route-base{stroke-dashoffset:0}
     .sparkles{display:none}
   }
+
+  /* ===== MODE GELAP (tampilan utama tetap terang; tamu menekan
+     tombol bulan/matahari di pojok kanan atas untuk beralih) ===== */
+  .column,section,.wish-item,.music-card,input,select,textarea,.qris-panel{
+    transition:background-color .45s ease,border-color .45s ease,color .45s ease}
+  body{transition:background-color .45s ease}
+  .theme-btn{position:fixed; z-index:56; top:calc(14px + env(safe-area-inset-top,0px));
+    right:max(14px,calc(50% - 226px)); display:inline-flex; align-items:center; gap:8px;
+    min-height:44px; padding:9px 18px 9px 14px; border-radius:999px;
+    border:1px solid rgba(176,148,104,.65); background:rgba(255,253,247,.88);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    color:#7d653c; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; font-weight:500;
+    box-shadow:0 10px 24px rgba(63,54,38,.28);
+    transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+  .theme-btn svg{width:19px; height:19px; flex:none}
+  .theme-btn .icon-sun{display:none}
+  html[data-theme="dark"] .theme-btn{background:rgba(38,41,34,.88); color:#d3bc8d;
+    border-color:rgba(211,188,141,.55); box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  html[data-theme="dark"] .theme-btn .icon-moon{display:none}
+  html[data-theme="dark"] .theme-btn .icon-sun{display:block}
+
+  /* umpan balik tombol salin: tulisan berubah jadi "Tersalin!" */
+  .copy-btn.copied,.copy-btn.copied:hover,.btn.copied,.btn.copied:hover{
+    background:var(--sage-deep); border-color:var(--sage-deep); color:#fff}
+  html[data-theme="dark"] .copy-btn.copied,html[data-theme="dark"] .copy-btn.copied:hover,
+  html[data-theme="dark"] .btn.copied,html[data-theme="dark"] .btn.copied:hover{
+    background:#46543c; border-color:#46543c; color:#f2ecdd}
+
+  html[data-theme="dark"]{
+    --cream:#1e201b; --paper:#282b24; --ink:#ece5d8; --muted:#b6ab96; --body-soft:#d2c9b6;
+    --sage:#9db08c; --sage-deep:#b7c8a3; --sage-soft:#333b2c;
+    --pink:#c99aa3; --pink-deep:#dcb2ba; --pink-soft:#3b2e31;
+    --gold:#c2a878; --gold-deep:#d3bc8d; --gold-soft:#5c5138; --line:#3f4237;
+    color-scheme:dark;
+  }
+  html[data-theme="dark"] body{background:#141612}
+  html[data-theme="dark"] body::before{filter:blur(26px) brightness(.5)}
+  html[data-theme="dark"] .column{box-shadow:0 0 60px rgba(0,0,0,.55)}
+  html[data-theme="dark"] .pattern::before{opacity:.26}
+  html[data-theme="dark"] .title{background:linear-gradient(100deg,#b7c8a3,#93a97e 45%,#dcb2ba);
+    -webkit-background-clip:text; background-clip:text}
+  html[data-theme="dark"] .event-card{background:linear-gradient(180deg,#2d3028,var(--paper))}
+  html[data-theme="dark"] .btn.solid{background:#46543c; border-color:#5c6e4e; color:#f2ecdd}
+  html[data-theme="dark"] .btn:hover{background:#46543c; color:#f2ecdd}
+  html[data-theme="dark"] .btn.solid:hover{background:#8f5263; border-color:#8f5263; color:#fff}
+  html[data-theme="dark"] .map-btn{color:#fff}
+  html[data-theme="dark"] .copy-btn{background:#332e22}
+  html[data-theme="dark"] .copy-btn:hover{background:var(--gold); color:#262922}
+  html[data-theme="dark"] .verse .reveal{background:rgba(30,32,27,.74);
+    border-color:rgba(211,188,141,.4); box-shadow:0 18px 38px rgba(0,0,0,.4)}
+  /* kartu QRIS tetap putih supaya kode tetap mudah dipindai */
+  html[data-theme="dark"] .qris-sub{color:#7a6f5e}
+  html[data-theme="dark"] .qris-name{color:#3e382e}
+  html[data-theme="dark"] .qris-nmid{color:#7a6f5e}
+  html[data-theme="dark"] .qris-panel{border-color:#e8ddc6}
+  html[data-theme="dark"] .qris-actions .btn{color:#3f4f38; border-color:#7d8c6f}
+  html[data-theme="dark"] .qris-actions .btn.solid{background:#3f4f38; border-color:#3f4f38; color:#fff}
+  html[data-theme="dark"] .qris-actions .btn:hover{background:#3f4f38; color:#fff}
+  html[data-theme="dark"] .qris-actions .btn.solid:hover{background:#96586a; border-color:#96586a}
+  /* peta rute tetap kartu terang seperti cetakan */
+  html[data-theme="dark"] .route-label{fill:#3f4f38}
+  html[data-theme="dark"] .route-label.dest{fill:#96586a}
+  html[data-theme="dark"] .route-base{stroke:#96586a}
+  html[data-theme="dark"] .route-traveler{stroke:#96586a}
+  html[data-theme="dark"] .route-ring{stroke:#7d8c6f}
+  html[data-theme="dark"] .route-ring.dest{stroke:#c08f9a}
+  html[data-theme="dark"] .wish-badge.unsure{background:#3d3524; color:#e0c88f}
+  html[data-theme="dark"] .wish-badge.guests{background:#38311f; color:#d3bc8d}
+  html[data-theme="dark"] .wish-btn.edit:hover{background:#46543c; color:#f2ecdd}
+  html[data-theme="dark"] .wish-btn.delete:hover{background:#8f5263; color:#fff}
+  html[data-theme="dark"] .wish-btn.delete.solid{background:#8f5263; color:#fff}
+  html[data-theme="dark"] .toast{background:#46543c; color:#f2ecdd}
+  html[data-theme="dark"] .bottom-nav{background:rgba(30,32,27,.94)}
+  html[data-theme="dark"] .lightbox{background:rgba(18,20,16,.97)}
+  html[data-theme="dark"] .lb-btn{background:rgba(40,43,36,.9); border-color:rgba(183,200,163,.4); color:#b7c8a3}
+  html[data-theme="dark"] .music-btn{background:radial-gradient(circle at 35% 32%,#cda3ab,#96586a 62%,#6e4250)}
+  @media (prefers-reduced-motion:reduce){
+    .column,section,.wish-item,.music-card,input,select,textarea,.theme-btn,body{transition:none}
+  }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="petalPink" x1="0" y1="1" x2="0" y2="0">
-  <stop offset="0" stop-color="#b84a66"/><stop offset=".55" stop-color="#d98a9c"/><stop offset="1" stop-color="#f2c3cd"/>
+  <stop offset="0" stop-color="#a06a76"/><stop offset=".55" stop-color="#c49aa2"/><stop offset="1" stop-color="#e8d0d2"/>
 </linearGradient>
 <linearGradient id="petalDeep" x1="0" y1="1" x2="0" y2="0">
-  <stop offset="0" stop-color="#9c3852"/><stop offset=".6" stop-color="#c75d74"/><stop offset="1" stop-color="#e5a7b4"/>
+  <stop offset="0" stop-color="#8a5563"/><stop offset=".6" stop-color="#b3818d"/><stop offset="1" stop-color="#d9bcc0"/>
 </linearGradient>
 <linearGradient id="leafGrad" x1="0" y1="1" x2="1" y2="0">
   <stop offset="0" stop-color="#5c6e4e"/><stop offset=".6" stop-color="#7d8c6f"/><stop offset="1" stop-color="#a9ba97"/>
 </linearGradient>
 <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0" stop-color="#e8d9b8"/><stop offset=".5" stop-color="#b08d4f"/><stop offset="1" stop-color="#e2c98f"/>
+  <stop offset="0" stop-color="#d9c49c"/><stop offset=".5" stop-color="#b09468"/><stop offset="1" stop-color="#cdb488"/>
 </linearGradient>
 <g id="bract">
   <path d="M0 2 C-10-4-13-18-1-28 C12-19 10-4 0 2Z" fill="url(#petalPink)"/>
-  <path d="M-1-3 C-3-11-3-19-1-26" fill="none" stroke="rgba(156,56,82,.45)" stroke-width="1.1"/>
+  <path d="M-1-3 C-3-11-3-19-1-26" fill="none" stroke="rgba(138,85,99,.45)" stroke-width="1.1"/>
 </g>
 <g id="bractDeep">
   <path d="M0 2 C-10-4-13-18-1-28 C12-19 10-4 0 2Z" fill="url(#petalDeep)"/>
-  <path d="M-1-3 C-3-11-3-19-1-26" fill="none" stroke="rgba(124,38,62,.5)" stroke-width="1.1"/>
+  <path d="M-1-3 C-3-11-3-19-1-26" fill="none" stroke="rgba(110,66,78,.5)" stroke-width="1.1"/>
 </g>
 <g id="flower">
   <use href="#bract"/><use href="#bractDeep" transform="rotate(120)"/><use href="#bract" transform="rotate(240)"/>
   <circle cx="0" cy="-4" r="3.2" fill="#fdf6e3"/><circle cx="4" cy="3" r="2.7" fill="#fdf6e3"/><circle cx="-4" cy="3" r="2.7" fill="#f6e3c8"/>
-  <circle cx="0" cy="-4" r="1.1" fill="#b08d4f"/><circle cx="4" cy="3" r=".9" fill="#b08d4f"/><circle cx="-4" cy="3" r=".9" fill="#b08d4f"/>
+  <circle cx="0" cy="-4" r="1.1" fill="#b09468"/><circle cx="4" cy="3" r=".9" fill="#b09468"/><circle cx="-4" cy="3" r=".9" fill="#b09468"/>
 </g>
 <g id="leaf">
   <path d="M0 0 C-13-3-22-15-24-32 C-9-30 3-17 0 0Z" fill="url(#leafGrad)"/>
@@ -672,7 +751,7 @@
 </g>
 <g id="garlandArt">
   <path d="M4 6 Q170 64 336 6" fill="none" stroke="#6b7d5c" stroke-width="2.8" stroke-linecap="round"/>
-  <path d="M4 6 Q170 52 336 6" fill="none" stroke="rgba(176,141,79,.55)" stroke-width="1.4" stroke-dasharray="1 6" stroke-linecap="round"/>
+  <path d="M4 6 Q170 52 336 6" fill="none" stroke="rgba(176,148,104,.55)" stroke-width="1.4" stroke-dasharray="1 6" stroke-linecap="round"/>
   <g stroke="rgba(125,140,111,.65)" stroke-width="1.3">
     <path d="M74 30 v22"/><path d="M170 40 v24"/><path d="M266 30 v22"/>
   </g>
@@ -714,8 +793,8 @@
       <p class="cover-date">20 . 01 . 2027</p>
       <div class="seal" aria-hidden="true">
         <svg class="ring" viewBox="0 0 104 104"><defs><path id="sealPath" d="M52,52 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
-          <circle cx="52" cy="52" r="49" fill="none" stroke="rgba(232,217,184,.65)"/>
-          <circle cx="52" cy="52" r="31" fill="rgba(38,48,33,.32)" stroke="rgba(232,217,184,.9)"/>
+          <circle cx="52" cy="52" r="49" fill="none" stroke="rgba(226,210,172,.65)"/>
+          <circle cx="52" cy="52" r="31" fill="rgba(38,48,33,.32)" stroke="rgba(226,210,172,.9)"/>
           <text><textPath href="#sealPath">DIAN • RIZKI • 20 JANUARI 2027 • </textPath></text></svg>
         <span class="heart">D&amp;R</span>
       </div>
@@ -763,7 +842,7 @@
         <h3>Dian</h3>
         <p class="full">Dian Novita Sari</p>
         <p>Putri tercinta dari</p>
-        <p class="parents">Bpk. Sudarsono (Alm.) &amp; Ibu Siti Fatimah<br /><span style="font-size:.95rem;color:#574d3d">Bpk. Kusnadi</span></p>
+        <p class="parents">Bpk. Sudarsono (Alm.) &amp; Ibu Siti Fatimah<br /><span style="font-size:.95rem;color:var(--body-soft)">Bpk. Kusnadi</span></p>
       </div>
 
       <div class="reveal">
@@ -830,7 +909,7 @@
               <circle cx="176" cy="16" r="6"/><circle cx="196" cy="24" r="5"/><circle cx="300" cy="98" r="7"/>
               <circle cx="322" cy="90" r="5"/><circle cx="268" cy="106" r="5"/><circle cx="30" cy="52" r="5"/>
             </g>
-            <g fill="#d98a9c" opacity=".8"><circle cx="52" cy="40" r="3"/><circle cx="188" cy="12" r="3"/><circle cx="310" cy="106" r="3"/></g>
+            <g fill="#cda3ab" opacity=".8"><circle cx="52" cy="40" r="3"/><circle cx="188" cy="12" r="3"/><circle cx="310" cy="106" r="3"/></g>
             <path class="route-glow" d="M34 94 C84 94 88 38 142 42 C196 46 210 92 258 78 C282 71 292 54 300 42"/>
             <path class="route-base" pathLength="100" d="M34 94 C84 94 88 38 142 42 C196 46 210 92 258 78 C282 71 292 54 300 42"/>
             <path class="route-flow" d="M34 94 C84 94 88 38 142 42 C196 46 210 92 258 78 C282 71 292 54 300 42"/>
@@ -851,7 +930,7 @@
             <ellipse class="route-ring dest" cx="300" cy="44" rx="12" ry="4.5"/>
             <ellipse class="route-ring dest r2" cx="300" cy="44" rx="12" ry="4.5"/>
             <g class="route-pin" transform="translate(300 42)">
-              <path d="M0 0 C-9-10-13-16-13-23 A13 13 0 1 1 13-23 C13-16 9-10 0 0Z" fill="#c75d74" stroke="#fffdf7" stroke-width="2"/>
+              <path d="M0 0 C-9-10-13-16-13-23 A13 13 0 1 1 13-23 C13-16 9-10 0 0Z" fill="#b3818d" stroke="#fffdf7" stroke-width="2"/>
               <circle cx="0" cy="-23" r="5" fill="#fffdf7"/>
             </g>
             <text class="route-label dest" x="272" y="20" text-anchor="end">Lokasi Acara</text>
@@ -889,7 +968,7 @@
               <circle cx="176" cy="16" r="6"/><circle cx="196" cy="24" r="5"/><circle cx="300" cy="98" r="7"/>
               <circle cx="322" cy="90" r="5"/><circle cx="268" cy="106" r="5"/><circle cx="30" cy="52" r="5"/>
             </g>
-            <g fill="#d98a9c" opacity=".8"><circle cx="52" cy="40" r="3"/><circle cx="188" cy="12" r="3"/><circle cx="310" cy="106" r="3"/></g>
+            <g fill="#cda3ab" opacity=".8"><circle cx="52" cy="40" r="3"/><circle cx="188" cy="12" r="3"/><circle cx="310" cy="106" r="3"/></g>
             <path class="route-glow" d="M34 94 C84 94 88 38 142 42 C196 46 210 92 258 78 C282 71 292 54 300 42"/>
             <path class="route-base" pathLength="100" d="M34 94 C84 94 88 38 142 42 C196 46 210 92 258 78 C282 71 292 54 300 42"/>
             <path class="route-flow" d="M34 94 C84 94 88 38 142 42 C196 46 210 92 258 78 C282 71 292 54 300 42"/>
@@ -910,7 +989,7 @@
             <ellipse class="route-ring dest" cx="300" cy="44" rx="12" ry="4.5"/>
             <ellipse class="route-ring dest r2" cx="300" cy="44" rx="12" ry="4.5"/>
             <g class="route-pin" transform="translate(300 42)">
-              <path d="M0 0 C-9-10-13-16-13-23 A13 13 0 1 1 13-23 C13-16 9-10 0 0Z" fill="#c75d74" stroke="#fffdf7" stroke-width="2"/>
+              <path d="M0 0 C-9-10-13-16-13-23 A13 13 0 1 1 13-23 C13-16 9-10 0 0Z" fill="#b3818d" stroke="#fffdf7" stroke-width="2"/>
               <circle cx="0" cy="-23" r="5" fill="#fffdf7"/>
             </g>
             <text class="route-label dest" x="272" y="20" text-anchor="end">Lokasi Acara</text>
@@ -1145,6 +1224,13 @@
   <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
 </button>
 
+<button class="theme-btn" id="themeBtn" type="button" aria-pressed="false"
+        aria-label="Aktifkan mode gelap" title="Mode gelap / terang">
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
+  <span id="themeLabel">Gelap</span>
+</button>
+
 <nav class="bottom-nav" aria-label="Navigasi undangan">
   <a href="#mempelai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20.5c-4.7-3.3-7.5-6.2-7.5-9.6C4.5 8 6.6 5.7 9.2 5.7c1.2 0 2.2.6 2.8 1.5.6-.9 1.6-1.5 2.8-1.5 2.6 0 4.7 2.3 4.7 5.2 0 3.4-2.8 6.3-7.5 9.6Z"/></svg>Mempelai</a>
   <a href="#acara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Acara</a>
@@ -1180,6 +1266,22 @@
   }catch(e){}
 
   var reducedMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* mode gelap: tampilan utama selalu terang (day mode); tamu
+     menekan tombol di pojok kanan atas untuk beralih ke gelap dan
+     menekan lagi untuk kembali terang */
+  var themeBtn=document.getElementById('themeBtn');
+  var themeLabel=document.getElementById('themeLabel');
+  var colorSchemeMeta=document.querySelector('meta[name="color-scheme"]');
+  themeBtn.addEventListener('click',function(){
+    var dark=document.documentElement.getAttribute('data-theme')!=='dark';
+    if(dark) document.documentElement.setAttribute('data-theme','dark');
+    else document.documentElement.removeAttribute('data-theme');
+    themeBtn.setAttribute('aria-pressed',dark?'true':'false');
+    themeBtn.setAttribute('aria-label',dark?'Aktifkan mode terang':'Aktifkan mode gelap');
+    themeLabel.textContent=dark?'Terang':'Gelap';
+    if(colorSchemeMeta) colorSchemeMeta.setAttribute('content',dark?'dark':'light');
+  });
 
   /* open invitation: musik mulai di sini (gestur pengguna) */
   document.getElementById('openBtn').addEventListener('click',function(){
@@ -1252,9 +1354,21 @@
     showToast('Tanggal disimpan ke kalender');
   });
 
-  /* copy numbers */
-  function copyText(text,msg){
-    function done(){showToast(msg)}
+  /* copy numbers: sesudah tersalin, tulisan tombol berubah jadi
+     "Tersalin!" selama sekitar 2 detik lalu kembali seperti semula */
+  function flashCopied(btn){
+    if(!btn) return;
+    if(!btn.dataset.label) btn.dataset.label=btn.textContent.trim();
+    btn.textContent='Tersalin!';
+    btn.classList.add('copied');
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer=setTimeout(function(){
+      btn.textContent=btn.dataset.label;
+      btn.classList.remove('copied');
+    },2000);
+  }
+  function copyText(text,msg,btn){
+    function done(){ showToast(msg); flashCopied(btn); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done,function(){fallback()});
     } else fallback();
@@ -1262,13 +1376,15 @@
       var ta=document.createElement('textarea');
       ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
       document.body.appendChild(ta); ta.select();
-      try{document.execCommand('copy'); done();}catch(e){showToast(text)}
+      try{
+        if(document.execCommand('copy')) done(); else showToast(text);
+      }catch(e){ showToast(text); }
       ta.remove();
     }
   }
   document.querySelectorAll('[data-copy]').forEach(function(btn){
     btn.addEventListener('click',function(){
-      copyText(btn.getAttribute('data-copy'),btn.getAttribute('data-copy-msg')||('Nomor '+btn.getAttribute('data-copy')+' tersalin'));
+      copyText(btn.getAttribute('data-copy'),btn.getAttribute('data-copy-msg')||('Nomor '+btn.getAttribute('data-copy')+' tersalin'),btn);
     });
   });
 
@@ -2137,7 +2253,7 @@
   });
   document.getElementById('copyWish').addEventListener('click',function(){
     if(!validName()) return;
-    copyText(wishText(),'Ucapan tersalin, siap ditempel di mana saja');
+    copyText(wishText(),'Ucapan tersalin, siap ditempel di mana saja',this);
   });
 })();
 </script>
