@@ -108,3 +108,5 @@ run();setInterval(run,400);
 window.addEventListener('scroll',pinNav,{passive:true});
 window.addEventListener('resize',pinNav);
 })();
+
+;(function(){function h(){document.querySelectorAll('button').forEach(function(b){if((b.textContent||'').replace(/\s+/g,' ').trim().toUpperCase()==='MUAT ULANG UCAPAN'){b.style.setProperty('display','none','important');}});}h();setInterval(h,300);})();
