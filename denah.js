@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var capA='Dari Bundaran Ngabul, lanjutkan ke arah barat, lalu masuk melalui Gapura Balai Desa Sukodono.';
-var capB='Dari Gapura Balai Desa Sukodono, lanjutkan ke arah selatan. Di pertigaan Balai Desa, berbelok ke barat, lalu masuk di pertigaan belakang SDN 2 Sukodono.';
+var capB='Patokan Sindikat Kartu, Masjid Nurul Huda & SDN 2 Sukodono';
 function pill(t,x,y){return '<span style="position:absolute;left:'+x+';top:'+y+';transform:translate(-50%,-50%);background:rgba(255,253,244,.96);border:1px solid rgba(122,31,43,.4);color:#7a1f2b;border-radius:999px;padding:3px 9px;font:600 10.5px Georgia,serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:4;pointer-events:none">'+t+'</span>';}
 var wide='<div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.45);aspect-ratio:4/3;background:#eef2df">'
 +'<div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)"><img src="https://tile.openstreetmap.org/13/6614/4092.png" alt="" style="width:100%;height:100%;object-fit:cover"><img src="https://tile.openstreetmap.org/13/6615/4092.png" alt="" style="width:100%;height:100%;object-fit:cover"><img src="https://tile.openstreetmap.org/13/6616/4092.png" alt="" style="width:100%;height:100%;object-fit:cover"><img src="https://tile.openstreetmap.org/13/6614/4093.png" alt="" style="width:100%;height:100%;object-fit:cover"><img src="https://tile.openstreetmap.org/13/6615/4093.png" alt="" style="width:100%;height:100%;object-fit:cover"><img src="https://tile.openstreetmap.org/13/6616/4093.png" alt="Peta OpenStreetMap Bundaran Ngabul ke Sukodono" style="width:100%;height:100%;object-fit:cover"></div>'
@@ -15,7 +15,7 @@ function fixDenah(){
     var paneA=bar.nextElementSibling; if(!paneA)return;
     var paneB=paneA.nextElementSibling; if(!paneB)return;
     wrap.dataset.rf2057d='1';
-    wrap.style.cssText='background:#fffdf4;border:1px solid rgba(201,162,75,.55);border-radius:18px;box-shadow:0 10px 28px rgba(122,31,43,.10);padding:16px 14px;margin:14px 0';
+    wrap.style.cssText='background:#eef3e4;border:1px solid rgba(201,162,75,.55);border-radius:18px;box-shadow:0 10px 28px rgba(122,31,43,.10);padding:16px 14px;margin:14px 0';
     bar.style.cssText='display:flex;flex-wrap:nowrap;gap:0;background:#f7f1e3;border:1px solid rgba(201,162,75,.55);border-radius:999px;padding:4px;margin:0 0 12px;overflow:hidden';
     bar.querySelectorAll('button').forEach(function(b){b.style.cssText+=';flex:1 1 0;min-width:0;white-space:nowrap;font-size:10.5px;line-height:1.2;padding:9px 2px;border-radius:999px;font-family:Georgia,serif;overflow:visible';});
     var head=document.createElement('div');
