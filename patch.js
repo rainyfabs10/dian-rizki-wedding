@@ -190,7 +190,7 @@ function calendar(){
 }
 function run(){hideStamp();mapToggle();credit();gift();watermark();copyLock();blurGuard();calendar();}
 /* TEMP diagnostic rfdebug: capture wishes API calls in this session only */
-if(q.get('rfdebug')==='1'){
+if(false){ /* diagnostic disabled */
   var NL=String.fromCharCode(10);
   var log=[];window.__rflog=log;
   var of=window.fetch;
