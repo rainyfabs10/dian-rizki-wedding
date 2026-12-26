@@ -17,5 +17,5 @@ function fix(){
   document.querySelectorAll('.rf-denah,.rf-map').forEach(function(p){p.style.cssText+=';background:linear-gradient(180deg,#fffdf4,#f4ecd9)!important;border:1px solid rgba(201,162,75,.55)!important;border-radius:18px!important;padding:14px!important';});
   document.querySelectorAll('.rf-toggle button').forEach(function(b){set(b,'white-space','nowrap');set(b,'font-size','10.5px');set(b,'line-height','1.3');});
 }
-fix();setInterval(fix,300);if(window.visualViewport){visualViewport.addEventListener('resize',fix);visualViewport.addEventListener('scroll',fix);}
+var st=document.createElement('style');st.textContent='main{scrollbar-width:none!important}main::-webkit-scrollbar{display:none!important;width:0!important}';document.head.appendChild(st);fix();setInterval(fix,300);if(window.visualViewport){visualViewport.addEventListener('resize',fix);visualViewport.addEventListener('scroll',fix);}
 })();
