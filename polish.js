@@ -56,7 +56,7 @@ function pinNav(){
   target.style.setProperty('top','auto','important');
   target.style.setProperty('left','0px','important');
   target.style.setProperty('right','0px','important');
-  target.style.setProperty('width','fit-content','important');
+  target.style.setProperty('width','min(480px,calc(100vw - 20px))','important');
   target.style.setProperty('max-width','calc(100vw - 20px)','important');
   target.style.setProperty('margin-left','auto','important');
   target.style.setProperty('margin-right','auto','important');
