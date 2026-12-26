@@ -1,7 +1,7 @@
 (function(){
 function set(el,p,v){el.style.setProperty(p,v,'important');}
 function fix(){
-  document.documentElement.style.setProperty('margin-bottom','0','important');
+  document.documentElement.style.setProperty('margin-bottom','0','important');document.documentElement.style.setProperty('text-size-adjust','100%','important');document.body.style.setProperty('-webkit-text-size-adjust','100%','important');
   document.documentElement.style.setProperty('padding-bottom','0','important');
   document.body.style.setProperty('margin','0','important');
   document.body.style.setProperty('margin-bottom','0','important');
