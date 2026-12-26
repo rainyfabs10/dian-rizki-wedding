@@ -110,3 +110,6 @@ window.addEventListener('resize',pinNav);
 })();
 
 ;(function(){function h(){document.querySelectorAll('button').forEach(function(b){if((b.textContent||'').replace(/\s+/g,' ').trim().toUpperCase()==='MUAT ULANG UCAPAN'){b.style.setProperty('display','none','important');}});}h();setInterval(h,300);})();
+
+;(function(){var s=document.createElement('style');s.textContent='button[aria-label="Aktifkan mode gelap"],button[aria-label="Nonaktifkan mode gelap"]{left:14px!important;right:auto!important;top:14px!important}';document.head.appendChild(s);})();
+
