@@ -21,7 +21,7 @@ fetch('/index.html',{cache:'no-cache'})
         + '<scr'+'ipt src="/denah.js?v=1"></scr'+'ipt>'
         + '<scr'+'ipt src="/wishes.js?v=2"></scr'+'ipt>'
         + '<scr'+'ipt src="/kalender.js?v=1"></scr'+'ipt>'
-        + '<scr'+'ipt src="/polish.js?v=1"></scr'+'ipt>';
+        + '<scr'+'ipt src="/polish.js?v=2"></scr'+'ipt>';
   if(/<\/body>/i.test(html)){html=html.replace(/<\/body>/i,tag+'</body>');}
   else{html+=tag;}
   document.open();document.write(html);document.close();
