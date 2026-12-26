@@ -1,0 +1,210 @@
+/* Rainyfabs patch: cover stamp removal, map toggle, guest toggles, calendar, credit */
+(function(){
+'use strict';
+var q=new URLSearchParams(location.search);
+function isOn(names){for(var i=0;i<names.length;i++){if(q.get(names[i])==='1')return true;}return false;}
+var wm=isOn(['wm','watermark']),kunci=isOn(['kunci','kunci_salin']),blurOn=isOn(['blur']);
+var hideGift=(q.get('kado')==='0'||q.get('sembunyi_kado')==='1');
+var guest=q.get('to')||'';
+var css=document.createElement('style');
+css.textContent='[class*="stamp"],[class*="stempel"],[class*="seal"],[class*="monogram"]{display:none!important}'
++'.rf-toggle{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 10px}'
++'.rf-toggle button{border:1px solid #315c46;background:#fff;color:#315c46;border-radius:999px;padding:9px 16px;font:600 13px/1.2 inherit;cursor:pointer;transition:all .25s}'
++'.rf-toggle button[aria-pressed="true"]{background:#315c46;color:#fff;box-shadow:0 4px 14px rgba(49,92,70,.35)}'
++'.rf-cap{text-align:center;font-size:13px;line-height:1.6;opacity:.85;margin:10px 6px 4px}'
++'.rf-route{stroke-dasharray:10 8;animation:rfdash 1.6s linear infinite}'
++'@keyframes rfdash{to{stroke-dashoffset:-36}}'
++'#rf-credit{text-align:center;padding:34px 20px 44px;border-top:1px solid rgba(49,92,70,.18);margin-top:10px}'
++'#rf-credit .rf-small{letter-spacing:.28em;font-size:10px;opacity:.65;text-transform:uppercase}'
++'#rf-credit .rf-brand{font-size:22px;font-weight:700;color:#315c46;margin:8px 0 4px}'
++'#rf-credit p{font-size:12.5px;opacity:.8;margin:2px 0}'
++'#rf-credit a{color:#315c46;font-weight:600;text-decoration:none}';
+document.head.appendChild(css);
+
+function hideStamp(){
+  var els=document.querySelectorAll('body *');
+  for(var i=0;i<els.length;i++){
+    var el=els[i];
+    if(el.children.length>3)continue;
+    var t=(el.textContent||'').trim();
+    if(t.length>42)continue;
+    if(t==='D&R'||/^D\s*&\s*R$/.test(t)||(/D&R/.test(t)&&/DIAN/.test(t)&&/RIZKI/.test(t))){
+      var node=el,hops=0;
+      while(node.parentElement&&hops<5){
+        var p=node.parentElement,r=p.getBoundingClientRect(),pt=(p.textContent||'').trim();
+        if(r.width>320||r.height>320||pt.length>70)break;
+        node=p;hops++;
+      }
+      node.style.setProperty('display','none','important');
+    }
+  }
+}
+
+var svgMap='<svg viewBox="0 0 640 430" role="img" aria-label="Denah rute dari Bundaran Ngabul ke lokasi acara" style="width:100%;height:auto;display:block;border-radius:14px;background:#f4efe2">'
++'<rect width="640" height="430" fill="#f4efe2"/>'
++'<path d="M60 430 C180 340 120 240 240 170 S520 60 640 90 L640 430 Z" fill="#e7ecd9" opacity=".7"/>'
++'<path d="M520 92 H150 V338" fill="none" stroke="#cbb astonishing" stroke-width="26" stroke-linecap="round"/>'
++'</svg>';
+/* build svg properly below (placeholder replaced) */
+svgMap='<svg viewBox="0 0 640 430" role="img" aria-label="Denah rute dari Bundaran Ngabul ke lokasi acara" style="width:100%;height:auto;display:block;border-radius:14px;background:#f4efe2">'
++'<rect width="640" height="430" fill="#f4efe2"/>'
++'<path d="M0 430 C160 350 110 250 250 175 S520 55 640 85 L640 430 Z" fill="#e6ecd8" opacity=".75"/>'
++'<path d="M520 92 H150 V340" fill="none" stroke="#d8c9a3" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'
++'<path d="M520 92 H150 V340" fill="none" stroke="#fffdf6" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'
++'<path class="rf-route" d="M520 92 H150 V340" fill="none" stroke="#315c46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
++'<circle cx="520" cy="92" r="34" fill="#fffdf6" stroke="#d8c9a3" stroke-width="12"/>'
++'<circle cx="520" cy="92" r="13" fill="#9db98a"/>'
++'<circle r="7" fill="#b3543f"><animateMotion dur="5s" repeatCount="indefinite" path="M520 92 H150 V340"/></circle>'
++'<g font-family="inherit" fill="#33413a">'
++'<text x="520" y="42" text-anchor="middle" font-size="19" font-weight="700">Bundaran Ngabul</text>'
++'<text x="335" y="72" text-anchor="middle" font-size="16" font-style="italic">Jl. Sultan Hadlirin \u2190 ke barat</text>'
++'<rect x="118" y="168" width="64" height="16" rx="4" fill="#315c46"/>'
++'<text x="176" y="176" font-size="16" font-weight="700">Gapura Balai Desa</text>'
++'<text x="176" y="198" font-size="16" font-weight="700">Sukodono</text>'
++'<text x="176" y="252" font-size="15" font-style="italic">ke selatan \u2193</text>'
++'<text x="176" y="330" font-size="15">SD Negeri 2 Sukodono</text>'
++'<text x="176" y="366" font-size="18" font-weight="700" fill="#b3543f">\uD83D\uDCCD Lokasi Acara</text>'
++'<text x="176" y="390" font-size="14">di belakang SD Negeri 2 Sukodono</text>'
++'</g></svg>';
+
+function mapToggle(){
+  var imgs=document.querySelectorAll('img');
+  imgs.forEach(function(img){
+    if(img.dataset.rfMap)return;
+    var alt=img.getAttribute('alt')||'';
+    if(alt.indexOf('Peta rute')===-1)return;
+    img.dataset.rfMap='1';
+    var wrap=document.createElement('div');
+    img.parentNode.insertBefore(wrap,img);
+    var bar=document.createElement('div');bar.className='rf-toggle';
+    bar.setAttribute('role','group');bar.setAttribute('aria-label','Pilihan denah lokasi');
+    var b1=document.createElement('button');b1.type='button';b1.textContent='Dari Bundaran Ngabul';
+    var b2=document.createElement('button');b2.type='button';b2.textContent='Detail Sukodono';
+    var paneA=document.createElement('div');paneA.innerHTML=svgMap;
+    var capA=document.createElement('p');capA.className='rf-cap';
+    capA.textContent='Dari Bundaran Ngabul ke barat menyusuri Jl. Sultan Hadlirin, masuk Gapura Balai Desa Sukodono, lalu ke selatan \u2014 lokasi di belakang SD Negeri 2 Sukodono.';
+    paneA.appendChild(capA);
+    var paneB=document.createElement('div');
+    var capB=document.createElement('p');capB.className='rf-cap';
+    capB.textContent='Detail dari Gapura Balai Desa Sukodono menuju lokasi acara di belakang SD Negeri 2 Sukodono.';
+    paneB.appendChild(img);paneB.appendChild(capB);
+    function show(which){
+      paneA.style.display=which==='a'?'':'none';
+      paneB.style.display=which==='b'?'':'none';
+      b1.setAttribute('aria-pressed',which==='a'?'true':'false');
+      b2.setAttribute('aria-pressed',which==='b'?'true':'false');
+    }
+    b1.addEventListener('click',function(){show('a');});
+    b2.addEventListener('click',function(){show('b');});
+    bar.appendChild(b1);bar.appendChild(b2);
+    wrap.appendChild(bar);wrap.appendChild(paneA);wrap.appendChild(paneB);
+    show('a');
+  });
+}
+
+function credit(){
+  if(document.getElementById('rf-credit'))return;
+  var d=document.createElement('div');d.id='rf-credit';
+  d.innerHTML='<div class="rf-small">Undangan digital ini dibuat oleh</div>'
+  +'<div class="rf-brand">Rainyfabs Studio</div>'
+  +'<p>Undangan Digital \u00B7 Konten Kreatif \u00B7 Jepara</p>'
+  +'<p>Mau undangan seperti ini? <a href="https://www.instagram.com/rainyfabsstore/" target="_blank" rel="noopener">@rainyfabsstore</a></p>';
+  var main=document.querySelector('main')||document.body;
+  main.appendChild(d);
+}
+
+function gift(){
+  if(!hideGift)return;
+  document.querySelectorAll('h1,h2,h3').forEach(function(h){
+    if(h.textContent.trim()==='Tanda Kasih'){
+      var s=h.closest('section')||h.parentElement;
+      if(s)s.style.setProperty('display','none','important');
+    }
+  });
+}
+
+function watermark(){
+  if(!wm||document.getElementById('rf-wm'))return;
+  var o=document.createElement('div');o.id='rf-wm';o.setAttribute('aria-hidden','true');
+  o.style.cssText='position:fixed;inset:-20%;z-index:9998;pointer-events:none;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg);opacity:.08;font-size:19px;font-weight:700;color:#315c46;overflow:hidden';
+  var label=(guest?guest+' \u00B7 ':'')+'Dian & Rizki';
+  for(var i=0;i<48;i++){var s=document.createElement('span');s.textContent=label;s.style.cssText='margin:26px 18px;white-space:nowrap';o.appendChild(s);}
+  document.body.appendChild(o);
+}
+
+function copyLock(){
+  if(!kunci)return;
+  var st=document.createElement('style');
+  st.textContent='body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}';
+  document.head.appendChild(st);
+  ['copy','cut','contextmenu'].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      var t=e.target;
+      if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;
+      e.preventDefault();
+    },true);
+  });
+}
+
+function blurGuard(){
+  if(!blurOn||document.getElementById('rf-blur'))return;
+  var o=document.createElement('div');o.id='rf-blur';o.setAttribute('aria-hidden','true');
+  o.style.cssText='position:fixed;inset:0;z-index:9999;display:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(247,242,233,.45)';
+  document.body.appendChild(o);
+  function show(){o.style.display='block';}
+  function hide(){o.style.display='none';}
+  document.addEventListener('visibilitychange',function(){document.hidden?show():hide();});
+  window.addEventListener('blur',show);
+  window.addEventListener('focus',hide);
+}
+
+function calendar(){
+  var title='Pernikahan Dian & Rizki';
+  var loc='Sukodono RT 05 RW 02, Tahunan, Jepara (di belakang SD Negeri 2 Sukodono)';
+  var desc='Akad nikah 10.00 WIB, resepsi 12.00 WIB s.d. selesai. Undangan: https://dian-rizki-wedding.vercel.app/';
+  var begin=Date.UTC(2027,0,20,3,0,0),end=Date.UTC(2027,0,20,7,0,0);
+  function ics(){
+    var body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rainyfabs Studio//Undangan//ID','BEGIN:VEVENT',
+    'UID:dian-rizki-20270120@rainyfabs','DTSTAMP:20261226T150000Z','DTSTART:20270120T030000Z','DTEND:20270120T070000Z',
+    'SUMMARY:'+title,'LOCATION:'+loc,'DESCRIPTION:'+desc,
+    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Besok: '+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));
+    a.download='Pernikahan-Dian-Rizki.ics';document.body.appendChild(a);a.click();a.remove();
+  }
+  document.querySelectorAll('button,a').forEach(function(el){
+    if(el.dataset.rfCal)return;
+    if((el.textContent||'').toUpperCase().indexOf('SIMPAN KE KALENDER')===-1)return;
+    el.dataset.rfCal='1';
+    el.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      var ua=navigator.userAgent||'';
+      if(/Android/i.test(ua)){
+        var intent='intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.item/event'
+        +';S.title='+encodeURIComponent(title)
+        +';l.beginTime='+begin+';l.endTime='+end
+        +';S.eventLocation='+encodeURIComponent(loc)
+        +';S.description='+encodeURIComponent(desc)+';end';
+        var left=false;
+        var onVis=function(){if(document.hidden)left=true;};
+        document.addEventListener('visibilitychange',onVis);
+        location.href=intent;
+        setTimeout(function(){
+          document.removeEventListener('visibilitychange',onVis);
+          if(!left&&!document.hidden)ics();
+        },1800);
+      }else if(/iPhone|iPad|iPod/i.test(ua)){
+        ics();
+      }else{
+        window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)
+        +'&dates=20270120T030000Z/20270120T070000Z&details='+encodeURIComponent(desc)
+        +'&location='+encodeURIComponent(loc),'_blank');
+      }
+    },true);
+  });
+}
+
+function run(){hideStamp();mapToggle();credit();gift();watermark();copyLock();blurGuard();calendar();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+[400,1200,2500,5000].forEach(function(ms){setTimeout(function(){hideStamp();mapToggle();credit();gift();calendar();},ms);});
+})();
