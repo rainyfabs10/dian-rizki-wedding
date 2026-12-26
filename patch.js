@@ -95,10 +95,10 @@ function mapToggle(){
 function credit(){
   if(document.getElementById('rf-credit'))return;
   var d=document.createElement('div');d.id='rf-credit';
-  d.innerHTML='<div class="rf-small">Undangan digital ini dibuat oleh</div>'
-  +'<div class="rf-brand">Rainyfabs Studio</div>'
-  +'<p>Undangan Digital \u00B7 Konten Kreatif \u00B7 Jepara</p>'
-  +'<p>Mau undangan seperti ini? <a href="https://www.instagram.com/rainyfabsstore/" target="_blank" rel="noopener">@rainyfabsstore</a></p>';
+  d.innerHTML='<div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:0 auto 10px;max-width:280px"><span style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a227)"></span><span style="color:#c9a227">♥</span><span style="flex:1;height:1px;background:linear-gradient(90deg,#c9a227,transparent)"></span></div><div style="font-size:9px;letter-spacing:.32em;color:#8a6d2f">UNDANGAN DIGITAL INI DIBUAT OLEH</div>'
+  +'<div style="font-family:'Pinyon Script','Great Vibes',cursive;font-size:38px;line-height:1.1;color:#d98aa6">Rainyfabs Studio</div>'
+  +'<p style="font-style:italic;font-size:12px;color:#7a6a55;margin:2px 0 12px">Undangan digital \u00B7 konten kreatif \u00B7 Jepara</p>'
+  +'<p><a style="display:inline-flex;gap:7px;align-items:center;border:1px solid #c9a227;border-radius:999px;padding:7px 16px;color:#8a6d2f;text-decoration:none;font-size:12px" href="https://www.instagram.com/rainyfabsstore/" target="_blank" rel="noopener">◎ Mau seperti ini? @rainyfabsstore</a></p>';
   var main=document.querySelector('main')||document.body;
   main.appendChild(d);
 }
