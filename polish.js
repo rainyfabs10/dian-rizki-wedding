@@ -2,14 +2,14 @@
 (function(){
 'use strict';
 var st=document.createElement('style');
-st.textContent='[class*="stamp"],[class*="stempel"],[class*="seal"],[class*="monogram"]{display:revert!important;background:transparent!important;box-shadow:none!important}'
+st.textContent=''
 +'#rf-credit{padding:20px 16px 132px!important;margin-top:6px;text-align:center}'
 +'#rf-credit .rf-brand{font-size:16px!important;margin:4px 0 2px!important}'
 +'#rf-credit .rf-small{font-size:8.5px!important}'
 +'#rf-credit p{font-size:11px!important;margin:2px 0!important}'
 +'#rf-credit a{display:inline-block;margin-top:7px;border:1px solid rgba(201,162,75,.65);border-radius:999px;padding:6px 14px;color:#315c46!important;background:rgba(255,253,244,.65);font-size:11.5px}'
 +'main{padding-bottom:20px}'
-+'.rf-toggle{flex-wrap:nowrap!important}.rf-toggle button{flex:1 1 0;padding:9px 6px!important;font-size:12.5px!important;white-space:nowrap}'
++'.rf-toggle{flex-wrap:nowrap!important}.rf-toggle button{flex:1 1 0;padding:9px 6px!important;font-size:11.5px!important;white-space:normal;line-height:1.3}'
 +'button[aria-label="Aktifkan mode gelap"],button[aria-label="Nonaktifkan mode gelap"]{top:14px!important;bottom:auto!important;right:14px!important;z-index:9980!important}'
 +'figure[aria-label="Foto diperbesar"]{display:none!important}'
 +'#rf-lightbox{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(250,246,234,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}'
@@ -52,7 +52,7 @@ function pinNav(){
   if(!target)target=link.parentElement;
   if(!target)return;
   target.style.setProperty('position','fixed','important');
-  target.style.setProperty('bottom','10px','important');
+  target.style.setProperty('bottom','0px','important');
   target.style.setProperty('top','auto','important');
   target.style.setProperty('left','0px','important');
   target.style.setProperty('right','0px','important');
@@ -103,7 +103,7 @@ document.getElementById('rf-lb-prev').addEventListener('click',function(e){e.sto
 document.getElementById('rf-lb-next').addEventListener('click',function(e){e.stopPropagation();show(idx+1);});
 lb.addEventListener('click',function(e){if(e.target===lb)close();});
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);});
-function run(){fixStamp();pinNav();hideDup();fixDenahLabels();}
+function run(){pinNav();hideDup();fixDenahLabels();}
 run();setInterval(run,400);
 window.addEventListener('scroll',pinNav,{passive:true});
 window.addEventListener('resize',pinNav);
@@ -111,5 +111,7 @@ window.addEventListener('resize',pinNav);
 
 ;(function(){function h(){document.querySelectorAll('button').forEach(function(b){if((b.textContent||'').replace(/\s+/g,' ').trim().toUpperCase()==='MUAT ULANG UCAPAN'){b.style.setProperty('display','none','important');}});}h();setInterval(h,300);})();
 
-;(function(){var s=document.createElement('style');s.textContent='button[aria-label="Aktifkan mode gelap"],button[aria-label="Nonaktifkan mode gelap"]{left:14px!important;right:auto!important;top:14px!important}';document.head.appendChild(s);})();
+;(function(){var s=document.createElement('style');s.textContent='button[aria-label="Aktifkan mode gelap"],button[aria-label="Nonaktifkan mode gelap"]{right:14px!important;left:auto!important;top:14px!important}';document.head.appendChild(s);})();
 
+
+;(function(){var s=document.createElement('style');s.textContent='body{padding-bottom:110px!important}#rf-credit{font-family:Georgia,serif!important}#rf-credit .rf-brand{font-size:15px!important;letter-spacing:.04em}';document.head.appendChild(s);function dedupe(){if(!document.getElementById('rf-wishes'))return;document.querySelectorAll('article').forEach(function(a){if(a.closest('#rf-wishes'))return;if(/Andi Prasetyo|Sari Wijaya|Budi Santoso/.test(a.textContent||''))a.style.setProperty('display','none','important');});}dedupe();setInterval(dedupe,400);})();
