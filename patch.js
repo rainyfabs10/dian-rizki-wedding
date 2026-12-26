@@ -20,7 +20,6 @@ css.textContent='[class*="stamp"],[class*="stempel"],[class*="seal"],[class*="mo
 +'#rf-credit p{font-size:12.5px;opacity:.8;margin:2px 0}'
 +'#rf-credit a{color:#315c46;font-weight:600;text-decoration:none}';
 document.head.appendChild(css);
-
 function hideStamp(){
   var els=document.querySelectorAll('body *');
   for(var i=0;i<els.length;i++){
@@ -39,14 +38,7 @@ function hideStamp(){
     }
   }
 }
-
 var svgMap='<svg viewBox="0 0 640 430" role="img" aria-label="Denah rute dari Bundaran Ngabul ke lokasi acara" style="width:100%;height:auto;display:block;border-radius:14px;background:#f4efe2">'
-+'<rect width="640" height="430" fill="#f4efe2"/>'
-+'<path d="M60 430 C180 340 120 240 240 170 S520 60 640 90 L640 430 Z" fill="#e7ecd9" opacity=".7"/>'
-+'<path d="M520 92 H150 V338" fill="none" stroke="#cbb astonishing" stroke-width="26" stroke-linecap="round"/>'
-+'</svg>';
-/* build svg properly below (placeholder replaced) */
-svgMap='<svg viewBox="0 0 640 430" role="img" aria-label="Denah rute dari Bundaran Ngabul ke lokasi acara" style="width:100%;height:auto;display:block;border-radius:14px;background:#f4efe2">'
 +'<rect width="640" height="430" fill="#f4efe2"/>'
 +'<path d="M0 430 C160 350 110 250 250 175 S520 55 640 85 L640 430 Z" fill="#e6ecd8" opacity=".75"/>'
 +'<path d="M520 92 H150 V340" fill="none" stroke="#d8c9a3" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -66,7 +58,6 @@ svgMap='<svg viewBox="0 0 640 430" role="img" aria-label="Denah rute dari Bundar
 +'<text x="176" y="366" font-size="18" font-weight="700" fill="#b3543f">\uD83D\uDCCD Lokasi Acara</text>'
 +'<text x="176" y="390" font-size="14">di belakang SD Negeri 2 Sukodono</text>'
 +'</g></svg>';
-
 function mapToggle(){
   var imgs=document.querySelectorAll('img,svg,[role="img"]');
   imgs.forEach(function(img){
@@ -101,7 +92,6 @@ function mapToggle(){
     show('a');
   });
 }
-
 function credit(){
   if(document.getElementById('rf-credit'))return;
   var d=document.createElement('div');d.id='rf-credit';
@@ -112,7 +102,6 @@ function credit(){
   var main=document.querySelector('main')||document.body;
   main.appendChild(d);
 }
-
 function gift(){
   if(!hideGift)return;
   document.querySelectorAll('h1,h2,h3').forEach(function(h){
@@ -122,7 +111,6 @@ function gift(){
     }
   });
 }
-
 function watermark(){
   if(!wm||document.getElementById('rf-wm'))return;
   var o=document.createElement('div');o.id='rf-wm';o.setAttribute('aria-hidden','true');
@@ -131,7 +119,6 @@ function watermark(){
   for(var i=0;i<48;i++){var s=document.createElement('span');s.textContent=label;s.style.cssText='margin:26px 18px;white-space:nowrap';o.appendChild(s);}
   document.body.appendChild(o);
 }
-
 function copyLock(){
   if(!kunci)return;
   var st=document.createElement('style');
@@ -145,7 +132,6 @@ function copyLock(){
     },true);
   });
 }
-
 function blurGuard(){
   if(!blurOn||document.getElementById('rf-blur'))return;
   var o=document.createElement('div');o.id='rf-blur';o.setAttribute('aria-hidden','true');
@@ -157,7 +143,6 @@ function blurGuard(){
   window.addEventListener('blur',show);
   window.addEventListener('focus',hide);
 }
-
 function calendar(){
   var title='Pernikahan Dian & Rizki';
   var loc='Sukodono RT 05 RW 02, Tahunan, Jepara (di belakang SD Negeri 2 Sukodono)';
@@ -167,7 +152,7 @@ function calendar(){
     var body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rainyfabs Studio//Undangan//ID','BEGIN:VEVENT',
     'UID:dian-rizki-20270120@rainyfabs','DTSTAMP:20261226T150000Z','DTSTART:20270120T030000Z','DTEND:20270120T070000Z',
     'SUMMARY:'+title,'LOCATION:'+loc,'DESCRIPTION:'+desc,
-    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Besok: '+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Besok: '+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join(String.fromCharCode(13,10));
     var a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));
     a.download='Pernikahan-Dian-Rizki.ics';document.body.appendChild(a);a.click();a.remove();
@@ -203,12 +188,23 @@ function calendar(){
     },true);
   });
 }
-
 function run(){hideStamp();mapToggle();credit();gift();watermark();copyLock();blurGuard();calendar();}
-/* TEMP diagnostic rfdebug: capture wishes API calls in this session only */ if(q.get('rfdebug')==='1'){   var log=[];window.__rflog=log;   var of=window.fetch;   window.fetch=function(u,o){o=o||{};var rec={m:o.method||'GET',u:String(u&&u.url||u),b:typeof o.body==='string'?o.body.slice(0,600):''};log.push(rec);     return of.apply(this,arguments).then(function(r){try{r.clone().text().then(function(t){rec.r=t.slice(0,2500);});}catch(e){}return r;});};   var xo=XMLHttpRequest.prototype.open,xs=XMLHttpRequest.prototype.send;   XMLHttpRequest.prototype.open=function(m,u){this.__rf={m:m,u:String(u)};return xo.apply(this,arguments);};   XMLHttpRequest.prototype.send=function(b){var rec=this.__rf||{};rec.b=typeof b==='string'?b.slice(0,600):'';log.push(rec);     this.addEventListener('load',function(){try{rec.r=String(this.responseText||'').slice(0,2500);}catch(e){}});return xs.apply(this,arguments);};   setInterval(function(){var pre=document.getElementById('rf-debug');     if(!pre){pre=document.createElement('pre');pre.id='rf-debug';pre.style.cssText='position:relative;z-index:10000;background:#111;color:#0f0;font-size:11px;white-space:pre-wrap;word-break:break-all;padding:12px';document.body.appendChild(pre);}     var res='';try{res=performance.getEntriesByType('resource').map(function(e){return e.initiatorType+' '+e.name.split('?')[0];}).join('
-');}catch(e){}     pre.textContent='RFDEBUG
-'+JSON.stringify(log,null,1)+'
-RESOURCES
-'+res;},1500); } if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+/* TEMP diagnostic rfdebug: capture wishes API calls in this session only */
+if(q.get('rfdebug')==='1'){
+  var NL=String.fromCharCode(10);
+  var log=[];window.__rflog=log;
+  var of=window.fetch;
+  window.fetch=function(u,o){o=o||{};var rec={m:o.method||'GET',u:String((u&&u.url)||u),b:typeof o.body==='string'?o.body.slice(0,600):''};log.push(rec);
+    return of.apply(this,arguments).then(function(r){try{r.clone().text().then(function(t){rec.r=t.slice(0,2500);});}catch(e){}return r;});};
+  var xo=XMLHttpRequest.prototype.open,xs=XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open=function(m,u){this.__rf={m:m,u:String(u)};return xo.apply(this,arguments);};
+  XMLHttpRequest.prototype.send=function(b){var rec=this.__rf||{};rec.b=typeof b==='string'?b.slice(0,600):'';log.push(rec);
+    var self=this;this.addEventListener('load',function(){try{rec.r=String(self.responseText||'').slice(0,2500);}catch(e){}});return xs.apply(this,arguments);};
+  setInterval(function(){var pre=document.getElementById('rf-debug');
+    if(!pre){pre=document.createElement('pre');pre.id='rf-debug';pre.style.cssText='position:relative;z-index:10000;background:#111;color:#0f0;font-size:11px;white-space:pre-wrap;word-break:break-all;padding:12px';document.body.appendChild(pre);}
+    var res='';try{res=performance.getEntriesByType('resource').map(function(e){return e.initiatorType+' '+e.name.split('?')[0];}).join(NL);}catch(e){}
+    pre.textContent='RFDEBUG'+NL+JSON.stringify(log,null,1)+NL+'RESOURCES'+NL+res;},1500);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 [400,1200,2500,5000].forEach(function(ms){setTimeout(function(){hideStamp();mapToggle();credit();gift();calendar();},ms);});
 })();
