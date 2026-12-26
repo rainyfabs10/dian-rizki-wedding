@@ -3,7 +3,7 @@
 'use strict';
 var st=document.createElement('style');
 st.textContent=''
-+'#rf-credit{padding:20px 16px 132px!important;margin-top:6px;text-align:center}'
++'#rf-credit{padding:20px 16px 76px!important;margin-top:6px;text-align:center}'
 +'#rf-credit .rf-brand{font-size:16px!important;margin:4px 0 2px!important}'
 +'#rf-credit .rf-small{font-size:8.5px!important}'
 +'#rf-credit p{font-size:11px!important;margin:2px 0!important}'
@@ -56,15 +56,15 @@ function pinNav(){
   target.style.setProperty('top','auto','important');
   target.style.setProperty('left','0px','important');
   target.style.setProperty('right','0px','important');
-  target.style.setProperty('width','min(480px,calc(100vw - 20px))','important');
-  target.style.setProperty('max-width','calc(100vw - 20px)','important');
+  target.style.setProperty('width','min(480px,100vw)','important');
+  target.style.setProperty('max-width','100vw','important');
   target.style.setProperty('margin-left','auto','important');
   target.style.setProperty('margin-right','auto','important');
   target.style.setProperty('transform','none','important');
   target.style.setProperty('transition','none','important');
   target.style.setProperty('animation','none','important');
   target.style.setProperty('z-index','9990','important');
-  document.body.style.setProperty('padding-bottom','96px','important');
+  document.body.style.setProperty('padding-bottom','64px','important');
 }
 function hideDup(){
   document.querySelectorAll('button').forEach(function(b){
@@ -114,4 +114,6 @@ window.addEventListener('resize',pinNav);
 ;(function(){var s=document.createElement('style');s.textContent='button[aria-label="Aktifkan mode gelap"],button[aria-label="Nonaktifkan mode gelap"]{right:14px!important;left:auto!important;top:14px!important}';document.head.appendChild(s);})();
 
 
-;(function(){var s=document.createElement('style');s.textContent='body{padding-bottom:110px!important}#rf-credit{font-family:Georgia,serif!important}#rf-credit .rf-brand{font-size:15px!important;letter-spacing:.04em}';document.head.appendChild(s);function dedupe(){if(!document.getElementById('rf-wishes'))return;document.querySelectorAll('article').forEach(function(a){if(a.closest('#rf-wishes'))return;if(/Andi Prasetyo|Sari Wijaya|Budi Santoso/.test(a.textContent||''))a.style.setProperty('display','none','important');});}dedupe();setInterval(dedupe,400);})();
+;(function(){var s=document.createElement('style');s.textContent='body{padding-bottom:64px!important}#rf-credit{font-family:Georgia,serif!important}#rf-credit .rf-brand{font-size:15px!important;letter-spacing:.04em}';document.head.appendChild(s);function dedupe(){if(!document.getElementById('rf-wishes'))return;document.querySelectorAll('article').forEach(function(a){if(a.closest('#rf-wishes'))return;if(/Andi Prasetyo|Sari Wijaya|Budi Santoso/.test(a.textContent||''))a.style.setProperty('display','none','important');});}dedupe();setInterval(dedupe,400);})();
+
+;(function(){var s=document.createElement('style');s.textContent='html,body{background:#f7f1e3!important}nav[aria-label="Navigasi undangan"]{border-radius:0!important;margin:0 auto!important}.rf-denah,.rf-map{background:linear-gradient(180deg,#fffdf4,#f4ecd9)!important;border:1px solid rgba(201,162,75,.55)!important;border-radius:18px!important;box-shadow:0 10px 28px rgba(49,92,70,.12)!important;padding:14px!important}.rf-toggle{background:rgba(255,253,244,.9)!important;border:1px solid rgba(201,162,75,.5)!important;border-radius:999px!important;padding:4px!important}.rf-toggle button{border-radius:999px!important}svg[aria-label^="Denah"]{background:#fdf8ec!important;border-radius:14px!important}';document.head.appendChild(s);})();
