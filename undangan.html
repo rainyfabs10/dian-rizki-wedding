@@ -13,11 +13,11 @@
 fetch('/index.html',{cache:'no-cache'})
 .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
 .then(function(html){
-  var tag='<scr'+'ipt src="/patch.js?v=0036"></scr'+'ipt>'
-        +'<scr'+'ipt src="/denah.js?v=0036"></scr'+'ipt>'
-        +'<scr'+'ipt src="/wishes.js?v=0036"></scr'+'ipt>'
-        +'<scr'+'ipt src="/kalender.js?v=0036"></scr'+'ipt>'
-        +'<scr'+'ipt src="/polish.js?v=0036"></scr'+'ipt>'        +'<scr'+'ipt src="/critical.js?v=0036"></scr'+'ipt>';
+  var tag='<scr'+'ipt src="/patch.js?v=0037"></scr'+'ipt>'
+        +'<scr'+'ipt src="/denah.js?v=0037"></scr'+'ipt>'
+        +'<scr'+'ipt src="/wishes.js?v=0037"></scr'+'ipt>'
+        +'<scr'+'ipt src="/kalender.js?v=0037"></scr'+'ipt>'
+        +'<scr'+'ipt src="/polish.js?v=0037"></scr'+'ipt>'        +'<scr'+'ipt src="/critical.js?v=0037"></scr'+'ipt>';
   if(/<\/body>/i.test(html)){html=html.replace(/<\/body>/i,tag+'</body>');}
   else{html+=tag;}
   document.open();document.write(html);document.close();
