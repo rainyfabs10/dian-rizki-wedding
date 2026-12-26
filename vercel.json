@@ -1,7 +1,12 @@
 {
   "routes": [
-    { "src": "/(.*\\.(?:js|html))", "headers": { "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0" }, "continue": true },
     { "src": "/", "dest": "/undangan.html", "headers": { "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0" } },
     { "handle": "filesystem" }
   ]
 }
+
+
+
+
+
+
