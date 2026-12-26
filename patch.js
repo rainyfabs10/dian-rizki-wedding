@@ -7,7 +7,7 @@ var wm=isOn(['wm','watermark']),kunci=isOn(['kunci','kunci_salin']),blurOn=isOn(
 var hideGift=(q.get('kado')==='0'||q.get('sembunyi_kado')==='1');
 var guest=q.get('to')||'';
 var css=document.createElement('style');
-css.textContent='[class*="stamp"],[class*="stempel"],[class*="seal"],[class*="monogram"]{display:none!important}'
+css.textContent=''
 +'.rf-toggle{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 10px}'
 +'.rf-toggle button{border:1px solid #315c46;background:#fff;color:#315c46;border-radius:999px;padding:9px 16px;font:600 13px/1.2 inherit;cursor:pointer;transition:all .25s}'
 +'.rf-toggle button[aria-pressed="true"]{background:#315c46;color:#fff;box-shadow:0 4px 14px rgba(49,92,70,.35)}'
@@ -188,7 +188,7 @@ function calendar(){
     },true);
   });
 }
-function run(){hideStamp();mapToggle();credit();gift();watermark();copyLock();blurGuard();calendar();}
+function run(){mapToggle();credit();gift();watermark();copyLock();blurGuard();}
 /* TEMP diagnostic rfdebug: capture wishes API calls in this session only */
 if(false){ /* diagnostic disabled */
   var NL=String.fromCharCode(10);
@@ -206,5 +206,5 @@ if(false){ /* diagnostic disabled */
     pre.textContent='RFDEBUG'+NL+JSON.stringify(log,null,1)+NL+'RESOURCES'+NL+res;},1500);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-[400,1200,2500,5000].forEach(function(ms){setTimeout(function(){hideStamp();mapToggle();credit();gift();calendar();},ms);});
+[400,1200,2500,5000].forEach(function(ms){setTimeout(function(){mapToggle();credit();gift();},ms);});
 })();
