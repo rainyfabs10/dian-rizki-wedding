@@ -1,0 +1,21 @@
+(function(){
+function set(el,p,v){el.style.setProperty(p,v,'important');}
+function fix(){
+  document.documentElement.style.setProperty('margin-bottom','0','important');
+  document.documentElement.style.setProperty('padding-bottom','0','important');
+  document.body.style.setProperty('margin','0','important');
+  document.body.style.setProperty('margin-bottom','0','important');
+  document.body.style.setProperty('padding-bottom','64px','important');
+  document.body.style.setProperty('background','#f7f1e3','important');
+  var nav=document.querySelector('nav[aria-label="Navigasi undangan"]');
+  if(nav){set(nav,'position','fixed');set(nav,'bottom','0');set(nav,'left','0');set(nav,'right','0');set(nav,'margin','0 auto');set(nav,'width','min(480px,100vw)');set(nav,'max-width','100vw');set(nav,'border-radius','0');set(nav,'transform','none');set(nav,'transition','none');set(nav,'z-index','9999');}
+  var rf=document.getElementById('rf-wishes');
+  if(rf){document.querySelectorAll('article,li,div').forEach(function(a){if(a.closest('#rf-wishes')||a.contains(rf))return;var t=(a.textContent||'').replace(/\s+/g,' ');if(t.length<420&&/(Andi Prasetyo|Sari Wijaya|Budi Santoso)/.test(t)&&/(Desember 2026|Hadir)/.test(t)&&a.querySelectorAll('article,li').length===0)a.remove();});}
+  document.querySelectorAll('button').forEach(function(b){if((b.textContent||'').replace(/\s+/g,' ').trim().toUpperCase()==='MUAT ULANG UCAPAN')b.remove();});
+  var c=document.getElementById('rf-credit');
+  if(c&&!c.dataset.rfElegan2){c.dataset.rfElegan2='1';c.innerHTML='<div style="font:600 14px Georgia,serif;letter-spacing:.06em;color:#315c46">Rainyfabs Studio</div><div style="font:italic 10.5px Georgia,serif;color:#8a6d2f;margin:3px 0 8px">Undangan Digital \u00b7 Konten Kreatif \u00b7 Jepara</div><a href="https://www.instagram.com/rainyfabsstore/" target="_blank" rel="noopener" style="display:inline-block;padding:6px 14px;border:1px solid rgba(201,162,75,.7);border-radius:999px;color:#315c46;text-decoration:none;font:600 11px Georgia,serif">Mau seperti ini? @rainyfabsstore</a>';c.style.cssText='text-align:center;padding:16px 16px 76px;background:transparent';}
+  document.querySelectorAll('.rf-denah,.rf-map').forEach(function(p){p.style.cssText+=';background:linear-gradient(180deg,#fffdf4,#f4ecd9)!important;border:1px solid rgba(201,162,75,.55)!important;border-radius:18px!important;padding:14px!important';});
+  document.querySelectorAll('.rf-toggle button').forEach(function(b){set(b,'white-space','normal');set(b,'font-size','11.5px');set(b,'line-height','1.3');});
+}
+fix();setInterval(fix,300);
+})();
