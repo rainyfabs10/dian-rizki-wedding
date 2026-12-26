@@ -14,14 +14,14 @@
 <body>
 <div><div class="spin"></div><p>Memuat undangan Dian &amp; Rizki…</p></div>
 <script>
-fetch('/index.html',{cache:'no-cache'})
+fetch('/index.html',{cache:'no-store'})
 .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
 .then(function(html){
-  var tag='<scr'+'ipt src="/patch.js?v=2333"></scr'+'ipt>'
-        + '<scr'+'ipt src="/denah.js?v=2333"></scr'+'ipt>'
-        + '<scr'+'ipt src="/wishes.js?v=2333"></scr'+'ipt>'
-        + '<scr'+'ipt src="/kalender.js?v=2333"></scr'+'ipt>'
-        + '<scr'+'ipt src="/polish.js?v=2333"></scr'+'ipt>';
+  var tag='<scr'+'ipt>(function(){var s=document.createElement("style");s.textContent="html,body{background:#f7f1e3!important}body{padding-bottom:64px!important}nav[aria-label=\"Navigasi undangan\"]{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:min(480px,100vw)!important;margin:0 auto!important;border-radius:0!important;transform:none!important;transition:none!important}.rf-toggle button{white-space:normal!important;font-size:11.5px!important;line-height:1.3!important}#rf-credit{padding:16px 16px 76px!important;text-align:center!important}";document.head.appendChild(s);function f(){var rf=document.getElementById("rf-wishes");if(rf)document.querySelectorAll("article,li,div").forEach(function(a){if(a.closest("#rf-wishes")||a.contains(rf))return;var t=(a.textContent||"").replace(/\s+/g," ");if(t.length<420&&/(Andi Prasetyo|Sari Wijaya|Budi Santoso)/.test(t)&&/(Desember 2026|Hadir)/.test(t))a.style.setProperty("display","none","important")});var c=document.getElementById("rf-credit");if(c&&!c.dataset.rfElegan){c.dataset.rfElegan="1";c.innerHTML="<div style=\"font:600 14px Georgia,serif;color:#315c46\">Rainyfabs Studio</div><div style=\"font:italic 10.5px Georgia,serif;color:#8a6d2f;margin:3px 0 8px\">Undangan Digital \u00b7 Konten Kreatif \u00b7 Jepara</div><a href=\"https://www.instagram.com/rainyfabsstore/\" target=\"_blank\" style=\"display:inline-block;padding:6px 14px;border:1px solid rgba(201,162,75,.7);border-radius:999px;color:#315c46;text-decoration:none;font:600 11px Georgia,serif\">Mau seperti ini? @rainyfabsstore</a>"}}f();setInterval(f,400)})();</scr'+'ipt>';var tag=crit+'<scr'+'ipt src="/patch.js?v=2336"></scr'+'ipt>'
+        + '<scr'+'ipt src="/patch.js?v=2336"></scr'+'ipt>'        +'<scr'+'ipt src="/denah.js?v=2336"></scr'+'ipt>'
+        + '<scr'+'ipt src="/wishes.js?v=2336"></scr'+'ipt>'
+        + '<scr'+'ipt src="/kalender.js?v=2336"></scr'+'ipt>'
+        + '<scr'+'ipt src="/polish.js?v=2336"></scr'+'ipt>';
   if(/<\/body>/i.test(html)){html=html.replace(/<\/body>/i,tag+'</body>');}
   else{html+=tag;}
   document.open();document.write(html);document.close();
