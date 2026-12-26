@@ -68,11 +68,11 @@ svgMap='<svg viewBox="0 0 640 430" role="img" aria-label="Denah rute dari Bundar
 +'</g></svg>';
 
 function mapToggle(){
-  var imgs=document.querySelectorAll('img');
+  var imgs=document.querySelectorAll('img,svg,[role="img"]');
   imgs.forEach(function(img){
     if(img.dataset.rfMap)return;
-    var alt=img.getAttribute('alt')||'';
-    if(alt.indexOf('Peta rute')===-1)return;
+    var alt=(img.getAttribute('alt')||'')+' '+(img.getAttribute('aria-label')||'')+' '+(img.getAttribute('title')||'');
+    if(alt.indexOf('Peta rute')===-1&&alt.indexOf('Gapura Sukodono')===-1)return;
     img.dataset.rfMap='1';
     var wrap=document.createElement('div');
     img.parentNode.insertBefore(wrap,img);
