@@ -1,12 +1,15 @@
-/* Closing/credit spacing, dark-mode button placement, elegant gallery lightbox */
+/* Stamp restore (no white), hard-pinned bottom nav, credit, denah sizing, lightbox */
 (function(){
 'use strict';
 var st=document.createElement('style');
-st.textContent='#rf-credit{padding:22px 16px 128px!important;margin-top:6px}'
-+'#rf-credit .rf-brand{font-size:17px!important;margin:5px 0 2px!important}'
-+'#rf-credit .rf-small{font-size:9px!important}'
-+'#rf-credit p{font-size:11.5px!important}'
+st.textContent='[class*="stamp"],[class*="stempel"],[class*="seal"],[class*="monogram"]{display:revert!important;background:transparent!important;box-shadow:none!important}'
++'#rf-credit{padding:20px 16px 132px!important;margin-top:6px;text-align:center}'
++'#rf-credit .rf-brand{font-size:16px!important;margin:4px 0 2px!important;letter-spacing:.04em}'
++'#rf-credit .rf-small{font-size:8.5px!important;letter-spacing:.3em}'
++'#rf-credit p{font-size:11px!important;margin:2px 0!important}'
++'#rf-credit a{display:inline-block;margin-top:7px;border:1px solid rgba(201,162,75,.65);border-radius:999px;padding:6px 14px;color:#315c46!important;background:rgba(255,253,244,.65);font-size:11.5px}'
 +'main{padding-bottom:20px}'
++'.rf-toggle{flex-wrap:nowrap!important}.rf-toggle button{flex:1 1 0;padding:9px 6px!important;font-size:12.5px!important;white-space:nowrap}'
 +'button[aria-label="Aktifkan mode gelap"],button[aria-label="Nonaktifkan mode gelap"]{top:14px!important;bottom:auto!important;right:14px!important;z-index:9980!important}'
 +'figure[aria-label="Foto diperbesar"]{display:none!important}'
 +'#rf-lightbox{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(250,246,234,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}'
@@ -18,6 +21,80 @@ st.textContent='#rf-credit{padding:22px 16px 128px!important;margin-top:6px}'
 +'.rf-lb-btn{position:absolute;width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,162,75,.6);background:rgba(255,253,244,.78);backdrop-filter:blur(6px);color:#315c46;font-size:20px;cursor:pointer;display:grid;place-items:center;z-index:2}'
 +'#rf-lb-close{top:16px;right:16px}#rf-lb-prev{left:12px;top:50%;transform:translateY(-50%)}#rf-lb-next{right:12px;top:50%;transform:translateY(-50%)}';
 document.head.appendChild(st);
+function fixStamp(){
+  document.querySelectorAll('body *').forEach(function(el){
+    if(el.children.length>3)return;
+    var t=(el.textContent||'').trim();
+    if(t.length>42)return;
+    if(t==='D&R'||/^D\s*&\s*R$/.test(t)||(/D&R/.test(t)&&/DIAN/.test(t)&&/RIZKI/.test(t))){
+      var node=el,hops=0;
+      while(node.parentElement&&hops<5){
+        var p=node.parentElement,pt=(p.textContent||'').trim();
+        if(pt.length>70)break;
+        node=p;hops++;
+        var r=node.getBoundingClientRect();
+        if(r.width>320||r.height>320)break;
+      }
+      node.style.setProperty('display','flex','important');
+      node.style.setProperty('background','transparent','important');
+      node.style.setProperty('box-shadow','none','important');
+      node.style.setProperty('border-radius','50%','important');
+      node.style.setProperty('border','1.5px solid rgba(201,162,75,.85)','important');
+      node.style.setProperty('color','#fff8e6','important');
+      node.style.setProperty('text-shadow','0 1px 8px rgba(49,92,70,.55)','important');
+      node.style.setProperty('backdrop-filter','blur(2px)','important');
+      node.querySelectorAll('*').forEach(function(c){
+        c.style.setProperty('background','transparent','important');
+        c.style.setProperty('box-shadow','none','important');
+        c.style.setProperty('display','revert','important');
+      });
+    }
+  });
+}
+function pinNav(){
+  var link=null;
+  document.querySelectorAll('a,button').forEach(function(a){
+    if((a.textContent||'').trim()==='Mempelai')link=a;
+  });
+  if(!link)return;
+  var node=link,chain=[];
+  while(node&&node!==document.body&&chain.length<8){chain.push(node);node=node.parentElement;}
+  chain.forEach(function(el){
+    var cs=getComputedStyle(el);
+    if(cs.position==='fixed'||cs.position==='sticky'||el===chain[chain.length-1]){
+      el.style.setProperty('position','fixed','important');
+      el.style.setProperty('bottom','0px','important');
+      el.style.setProperty('top','auto','important');
+      el.style.setProperty('left','0px','important');
+      el.style.setProperty('right','0px','important');
+      el.style.setProperty('transform','none','important');
+      el.style.setProperty('transition','none','important');
+      el.style.setProperty('animation','none','important');
+      el.style.setProperty('margin','0px','important');
+      el.style.setProperty('z-index','9990','important');
+      el.style.setProperty('will-change','transform','important');
+    }
+  });
+  document.body.style.setProperty('padding-bottom','96px','important');
+}
+function fixDenahLabels(){
+  document.querySelectorAll('svg[aria-label^="Denah rute"]').forEach(function(svg){
+    if(svg.dataset.rfBig)return;svg.dataset.rfBig='1';
+    svg.querySelectorAll('text').forEach(function(tx){
+      var fs=parseFloat(tx.getAttribute('font-size')||'14');
+      tx.setAttribute('font-size',String(Math.round(fs*1.18)));
+      if(tx.textContent==='Bundaran Ngabul')tx.setAttribute('x','468');
+      if(tx.textContent==='U')tx.setAttribute('x','54');
+    });
+    svg.querySelectorAll('circle').forEach(function(c){
+      if(c.getAttribute('cx')==='592')c.setAttribute('cx','54');
+    });
+    svg.querySelectorAll('path').forEach(function(p){
+      var d=p.getAttribute('d')||'';
+      if(d.indexOf('M592')===0)p.setAttribute('d',d.replace('M592','M54'));
+    });
+  });
+}
 var lb=document.createElement('div');lb.id='rf-lightbox';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Foto galeri');
 lb.innerHTML='<div id="rf-lb-frame"><img id="rf-lb-img" alt=""><div id="rf-lb-cap"></div><div id="rf-lb-count"></div></div>'
 +'<button type="button" class="rf-lb-btn" id="rf-lb-close" aria-label="Tutup">\u00D7</button>'
@@ -64,4 +141,8 @@ document.addEventListener('keydown',function(e){
   if(e.key==='ArrowLeft')show(idx-1);
   if(e.key==='ArrowRight')show(idx+1);
 });
+function run(){fixStamp();pinNav();fixDenahLabels();}
+run();setInterval(run,400);
+window.addEventListener('scroll',pinNav,{passive:true});
+window.addEventListener('resize',pinNav);
 })();
