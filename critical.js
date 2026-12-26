@@ -5,10 +5,10 @@ function fix(){
   document.documentElement.style.setProperty('padding-bottom','0','important');
   document.body.style.setProperty('margin','0','important');
   document.body.style.setProperty('margin-bottom','0','important');
-  document.body.style.setProperty('padding-bottom','64px','important');
+  document.body.style.setProperty('padding-bottom','0','important');document.documentElement.style.setProperty('height','100svh','important');document.documentElement.style.setProperty('overflow','hidden','important');document.body.style.setProperty('height','100svh','important');document.body.style.setProperty('overflow','hidden','important');document.body.style.setProperty('position','relative','important');var mn=document.querySelector('main');if(mn){mn.style.setProperty('height','100svh','important');mn.style.setProperty('overflow-y','auto','important');mn.style.setProperty('padding-bottom','76px','important');mn.style.setProperty('-webkit-overflow-scrolling','touch','important');}
   document.body.style.setProperty('background','#f7f1e3','important');
   var nav=document.querySelector('nav[aria-label="Navigasi undangan"]');
-  if(nav){set(nav,'position','fixed');set(nav,'bottom','0');set(nav,'left','0');set(nav,'right','0');set(nav,'margin','0 auto');set(nav,'width','min(480px,100vw)');set(nav,'max-width','100vw');set(nav,'border-radius','0');set(nav,'transform','none');set(nav,'transition','none');set(nav,'z-index','9999');}
+  if(nav){set(nav,'position','absolute');set(nav,'bottom','0');set(nav,'left','0');set(nav,'right','0');set(nav,'margin','0 auto');set(nav,'width','min(480px,100vw)');set(nav,'max-width','100vw');set(nav,'border-radius','0');set(nav,'transform','none');set(nav,'transition','none');set(nav,'z-index','9999');}
   var rf=document.getElementById('rf-wishes');
   if(rf){document.querySelectorAll('article,li,div').forEach(function(a){if(a.closest('#rf-wishes')||a.contains(rf))return;var t=(a.textContent||'').replace(/\s+/g,' ');if(t.length<420&&/(Andi Prasetyo|Sari Wijaya|Budi Santoso)/.test(t)&&/(Desember 2026|Hadir)/.test(t)&&a.querySelectorAll('article,li').length===0)a.remove();});}
   document.querySelectorAll('button').forEach(function(b){if((b.textContent||'').replace(/\s+/g,' ').trim().toUpperCase()==='MUAT ULANG UCAPAN')b.remove();});
