@@ -93,7 +93,7 @@ function mapToggle(){
   });
 }
 function credit(){
-  if(document.getElementById('rf-credit'))return;
+  var old=document.getElementById('rf-credit');if(old&&old.textContent.indexOf('UNDANGAN DIGITAL INI')<0)old.remove();else if(old)return;
   var d=document.createElement('div');d.id='rf-credit';
   d.innerHTML='<div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:0 auto 10px;max-width:280px"><span style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a227)"></span><span style="color:#c9a227">♥</span><span style="flex:1;height:1px;background:linear-gradient(90deg,#c9a227,transparent)"></span></div><div style="font-size:9px;letter-spacing:.32em;color:#8a6d2f">UNDANGAN DIGITAL INI DIBUAT OLEH</div>'
   +'<div style="font-family:Pinyon Script,Great Vibes,cursive;font-size:38px;line-height:1.1;color:#d98aa6">Rainyfabs Studio</div>'
