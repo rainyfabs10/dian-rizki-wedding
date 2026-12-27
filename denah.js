@@ -55,3 +55,19 @@ fixDenah(); setInterval(fixDenah,500);
 
 /* v68: tombol Lihat Lokasi selalu bisa diklik (overlay/petal/watermark tidak menghalangi) */
 (function(){'use strict';var URL='https://maps.app.goo.gl/dg6kgyEMZzyY9NUg8';function fix(){document.querySelectorAll('a').forEach(function(a){var t=(a.textContent||'').trim();var h=a.getAttribute('href')||'';if(!/Lihat Lokasi/i.test(t)&&h.indexOf('maps.app.goo.gl')<0&&h.indexOf('google.com/maps')<0)return;a.setAttribute('href',URL);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');a.style.setProperty('pointer-events','auto','important');a.style.setProperty('position','relative','important');a.style.setProperty('z-index','30','important');a.style.setProperty('cursor','pointer','important');a.style.setProperty('touch-action','manipulation','important');if(a.dataset.rfMaps68)return;a.dataset.rfMaps68='1';a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var w=null;try{w=window.open(URL,'_blank','noopener,noreferrer');}catch(_){}if(!w)window.location.href=URL;},true);});}fix();setInterval(fix,500);document.addEventListener('DOMContentLoaded',fix);})();
+
+/* Samakan denah Ngabul + Detail persis backup v68 (21.26). Bagian lain tidak diubah. */
+(function(){'use strict';
+var capA='Dari Bundaran Ngabul, lanjutkan ke arah barat, lalu masuk melalui Gapura Balai Desa Sukodono.';
+var capB='Patokan Sindikat Kartu, Masjid Nurul Huda & SDN 2 Sukodono';
+var ngabul='<div style="border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#f3efe0;line-height:0"><img src="/denah-ngabul-elegan.jpg" alt="Denah dari Bundaran Ngabul ke Lokasi Acara" style="width:100%;height:auto;display:block"></div>';
+var detail='<div role="img" aria-label="Denah Detail lokasi acara" style="aspect-ratio:1.7;border-radius:14px;border:1px solid rgba(201,162,75,.45);background-color:#f3efe0;background-image:url(/denah-detail-v68.jpg);background-repeat:no-repeat;background-size:118.1% auto;background-position:35.4% 51.4%"></div>';
+function fix(){document.querySelectorAll('.rf-toggle').forEach(function(bar){
+var paneA=bar.nextElementSibling;if(!paneA)return;
+var paneB=paneA.nextElementSibling;if(!paneB||paneB.dataset.denahV68)return;
+paneB.dataset.denahV68='1';
+paneA.innerHTML=ngabul+'<p style="margin:10px 4px 2px;text-align:center;font:italic 13.5px/1.55 Georgia,serif;color:#5b4632">'+capA+'</p>';
+paneB.innerHTML=detail+'<p class="rf-cap" style="margin:10px 4px 2px;text-align:center;font:italic 13.5px/1.55 Georgia,serif;color:#5b4632">'+capB+'</p>';
+});}
+fix();setInterval(fix,500);
+})();
