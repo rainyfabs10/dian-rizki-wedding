@@ -1,10 +1,10 @@
-/* Rainyfabs patch: cover stamp removal, map toggle, guest toggles, calendar, credit */
+/* Rainyfabs patch: cover stamp removal, map toggle, guest toggles DEFAULT OFF v68 (Watermark/Kunci Salin/Blur/Sembunyikan Kado hanya dari parameter link tamu), calendar, credit */
 (function(){
 'use strict';
 var q=new URLSearchParams(location.search);
-function isOn(names){for(var i=0;i<names.length;i++){if(q.get(names[i])==='1')return true;}return false;}
+function isOn(names){for(var i=0;i<names.length;i++){var v=(q.get(names[i])||'').toLowerCase();if(v==='1'||v==='true'||v==='on'||v==='yes')return true;}return false;}
 var wm=isOn(['wm','watermark']),kunci=isOn(['kunci','kunci_salin']),blurOn=isOn(['blur']);
-var hideGift=(q.get('kado')==='0'||q.get('sembunyi_kado')==='1');
+var hideGift=(q.get('kado')==='0'||isOn(['sembunyi_kado','sembunyikan_kado']));
 var guest=q.get('to')||'';
 var css=document.createElement('style');
 css.textContent=''
