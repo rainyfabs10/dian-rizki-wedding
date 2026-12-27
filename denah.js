@@ -18,7 +18,7 @@ function fixDenah(){
     wrap.insertBefore(head,bar);
     var osm=paneB.innerHTML;
     paneA.innerHTML='<div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.45)">'+osm+pill('Dari Bundaran Ngabul','78%','14%')+pill('Gapura Balai Desa Sukodono','46%','30%')+pill('Lokasi Acara','30%','72%')+'</div><p style="margin:10px 4px 2px;text-align:center;font:italic 13.5px/1.55 Georgia,serif;color:#5a6b5e">'+capA+'</p>';
-    var c=paneB.querySelector('.rf-cap'); if(c)c.textContent=capB;
+    var dm=paneB.firstElementChild; if(dm){dm.style.position='relative';dm.insertAdjacentHTML('beforeend',pill('Sindikat Kartu','76%','47%')+pill('Gapura Balai Desa Sukodono','34%','8%'));}     var c=paneB.querySelector('.rf-cap'); if(c)c.textContent=capB;
     var card=wrap.closest('article')||wrap.parentElement;
     if(card)card.querySelectorAll('a').forEach(function(a){if(/Lihat Lokasi/i.test(a.textContent||''))a.style.cssText+=';background:#7a1f2b!important;color:#fff8e6!important;border-radius:999px!important;border:1px solid #c9a24b!important;';});
   });
