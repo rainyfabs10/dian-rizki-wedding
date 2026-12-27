@@ -6,16 +6,16 @@ h1{font:14px system-ui;text-align:center;color:#37503f;letter-spacing:.08em}
 .panel{background:#fffdf4;border:1px solid rgba(201,162,75,.55);border-radius:18px;box-shadow:0 10px 28px rgba(122,31,43,.10);padding:16px 14px}
 .title{text-align:center;font-family:'Pinyon Script','Great Vibes',cursive;font-size:34px;color:#7a1f2b;line-height:1.1}
 .rule{width:72px;height:1px;background:linear-gradient(90deg,transparent,#c9a24b,transparent);margin:6px auto 8px}
-.pat{text-align:center;font-style:italic;font-size:13px;line-height:1.6;color:#3c5546;margin:0 4px 10px}
-.toggle{display:flex;gap:4px;background:#f7f1e3;border:1px solid rgba(201,162,75,.5);border-radius:999px;padding:4px;margin-bottom:12px}
-.toggle button{flex:1;border:0;border-radius:999px;padding:8px 4px;background:transparent;font:13px Georgia,serif;color:#37503f;cursor:pointer}
+.pat{text-align:center;font-style:italic;font-size:12px;line-height:1.4;color:#3c5546;margin:0 2px 10px;white-space:nowrap}
+.toggle{display:flex;flex-wrap:nowrap;gap:4px;background:#f7f1e3;border:1px solid rgba(201,162,75,.5);border-radius:999px;padding:4px;margin-bottom:12px}
+.toggle button{flex:1 1 0;min-width:0;border:0;border-radius:999px;padding:7px 2px;background:transparent;font:12px Georgia,serif;white-space:nowrap;color:#37503f;cursor:pointer}
 .toggle button.on{background:#2f4a3a;color:#fff}
 .map{position:relative;aspect-ratio:2.34;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#f3efe0}
 .map.detail{aspect-ratio:1.55}
 .tile{position:absolute;aspect-ratio:1;max-width:none;filter:sepia(.16) saturate(.92) hue-rotate(-6deg) brightness(1.09) contrast(.96)}
 .frame{position:absolute;inset:0;border:6px solid rgba(255,253,244,.85);border-radius:14px;z-index:7;pointer-events:none;box-sizing:border-box}
-.pill{position:absolute;transform:translate(-50%,-50%);background:rgba(255,253,244,.96);border:1px solid rgba(201,162,75,.7);color:#37503f;border-radius:999px;padding:3px 10px;font:600 11px system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.13);z-index:8}
-.pill.marun{color:#7a1f2b}.pill.small{font-size:9.5px;padding:2px 8px}
+.pill{position:absolute;transform:translate(-50%,-50%);background:rgba(255,253,244,.96);border:1px solid rgba(201,162,75,.7);color:#37503f;border-radius:999px;padding:2px 8px;font:600 10px system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.13);z-index:8}
+.pill.marun{color:#7a1f2b}.pill.small{font-size:8.5px;padding:2px 6px}
 .cap{margin:10px 4px 2px;text-align:center;font-style:italic;font-size:13.5px;line-height:1.55;color:#5a6b5e}
 .btn{display:block;width:max-content;margin:14px auto 2px;background:#7a1f2b;color:#fff8e6;border:1px solid #c9a24b;border-radius:999px;padding:10px 22px;text-decoration:none;font-size:12px;letter-spacing:.14em}
 .attr{position:absolute;left:8px;bottom:5px;z-index:7;font-size:7.5px;color:#666}
@@ -26,7 +26,7 @@ h1{font:14px system-ui;text-align:center;color:#37503f;letter-spacing:.08em}
 <h1>PREVIEW DENAH ELEGAN — BELUM DIPASANG KE UNDANGAN</h1>
 <div class="panel">
 <div class="title">Denah Lokasi</div><div class="rule"></div>
-<p class="pat">Patokan: Gapura Balai Desa Sukodono — lokasi di belakang SDN 2 Sukodono.</p>
+<p class="pat">Patokan: Gapura Balai Desa Sukodono.</p>
 <div class="toggle"><button id="bA" class="on" onclick="show(0)">Dari Bundaran Ngabul</button><button id="bB" onclick="show(1)">Detail Sukodono</button></div>
 <div id="paneA"></div><div id="paneB" style="display:none"></div>
 <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sukodono+Tahunan+Jepara">LIHAT LOKASI</a>
