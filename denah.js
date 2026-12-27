@@ -60,6 +60,9 @@ fixDenah(); setInterval(fixDenah,500);
 (function(){'use strict';
 var capA='Dari Bundaran Ngabul, lanjutkan ke arah barat, lalu masuk melalui Gapura Balai Desa Sukodono.';
 var capB='Patokan Sindikat Kartu, Masjid Nurul Huda & SDN 2 Sukodono';
+
+/* Crop Detail rapat ke peta v68, tanpa tepi kartu screenshot. */
+(function(){function f(){document.querySelectorAll('[aria-label="Denah Detail lokasi acara"]').forEach(function(d){d.style.backgroundSize='135.4% auto';d.style.backgroundPosition='43.6% 51%';});}f();setInterval(f,500);})();
 var ngabul='<div style="border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#f3efe0;line-height:0"><img src="/denah-ngabul-elegan.jpg" alt="Denah dari Bundaran Ngabul ke Lokasi Acara" style="width:100%;height:auto;display:block"></div>';
 var detail='<div role="img" aria-label="Denah Detail lokasi acara" style="aspect-ratio:1.7;border-radius:14px;border:1px solid rgba(201,162,75,.45);background-color:#f3efe0;background-image:url(/denah-detail-v68.jpg);background-repeat:no-repeat;background-size:118.1% auto;background-position:35.4% 51.4%"></div>';
 function fix(){document.querySelectorAll('.rf-toggle').forEach(function(bar){
