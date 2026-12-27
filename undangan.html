@@ -5,24 +5,21 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Undangan Pernikahan Dian &amp; Rizki — 20 Januari 2027</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f2e9;color:#315c46;font-family:Georgia,serif;text-align:center}.spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid #d8c79a;border-top-color:#315c46;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}</style>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f2e9;color:#315c46;font-family:Georgia,serif;text-align:center}.spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid #d9c9a8;border-top-color:#315c46;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}</style>
 </head>
 <body>
 <div><div class="spin"></div><p>Memuat undangan Dian &amp; Rizki…</p></div>
 <script>
-fetch('/index.html',{cache:'no-cache'})
+fetch('/index__1__2_h256.html',{cache:'no-cache'})
 .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
 .then(function(html){
-  var tag='<scr'+'ipt src="/patch.js?v=0070"></scr'+'ipt>'
-        +'<scr'+'ipt src="/denah.js?v=0070"></scr'+'ipt>'
-        +'<scr'+'ipt src="/wishes.js?v=0070"></scr'+'ipt>'
-        +'<scr'+'ipt src="/kalender.js?v=0070"></scr'+'ipt>'
-        +'<scr'+'ipt src="/polish.js?v=0070"></scr'+'ipt>'        +'<scr'+'ipt src="/critical.js?v=0070"></scr'+'ipt>';
+  var bar='<scr'+'ipt>(function(){function f(){document.querySelectorAll("nav").forEach(function(n){var t=(n.textContent||"").toUpperCase();if(t.indexOf("MEMPELAI")>-1&&t.indexOf("RSVP")>-1){if(n.parentNode!==document.body)document.body.appendChild(n);n.style.setProperty("position","fixed","important");n.style.setProperty("left","50%","important");n.style.setProperty("right","auto","important");n.style.setProperty("bottom","0","important");n.style.setProperty("top","auto","important");n.style.setProperty("width","min(430px,100%)","important");n.style.setProperty("transform","translateX(-50%)","important");n.style.setProperty("transition","none","important");n.style.setProperty("animation","none","important");n.style.setProperty("z-index","9999","important");n.style.setProperty("margin","0","important");}});}f();setInterval(f,400);})();</scr'+'ipt>';
+  var tag='<scr'+'ipt src="/kalender.js?v=2142"></scr'+'ipt>'+bar;
   if(/<\/body>/i.test(html)){html=html.replace(/<\/body>/i,tag+'</body>');}
   else{html+=tag;}
   document.open();document.write(html);document.close();
 })
-.catch(function(){location.replace('/index.html'+location.search);});
+.catch(function(){location.replace('/index__1__2_h256.html'+location.search);});
 </script>
 </body>
 </html>
