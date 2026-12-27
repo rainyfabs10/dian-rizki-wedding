@@ -1,9 +1,28 @@
-/* Denah Lokasi versi bagus 20.57 - OSM maroon route */
+/* Denah Lokasi versi bagus 20.57 - OSM maroon route.
+   Ngabul: peta lebar zoom-out Tahunan (beda dari Detail).
+   Animasi: satu titik kuning halus + riak lembut di pin. */
 (function(){
 'use strict';
 var capA='Dari Bundaran Ngabul, lanjutkan ke arah barat, lalu masuk melalui Gapura Balai Desa Sukodono.';
 var capB='Dari Gapura Balai Desa Sukodono, lanjutkan ke arah selatan. Di pertigaan Balai Desa, berbelok ke barat, lalu masuk di pertigaan belakang SDN 2 Sukodono.';
-function pill(t,x,y){return '<span style="position:absolute;left:'+x+';top:'+y+';transform:translate(-50%,-50%);background:rgba(255,253,244,.95);border:1px solid rgba(122,31,43,.35);color:#7a1f2b;border-radius:999px;padding:3px 10px;font:600 11px Georgia,serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:3">'+t+'</span>';}
+function pill(t,x,y){return '<span style="position:absolute;left:'+x+';top:'+y+';transform:translate(-50%,-50%);background:rgba(255,253,244,.95);border:1px solid rgba(122,31,43,.35);color:#7a1f2b;border-radius:999px;padding:3px 10px;font:600 11px Georgia,serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:8">'+t+'</span>';}
+function tiles(z,x,y,cols,rows,ox,oy,tw){var s='',th=tw*2.34;for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)s+='<img alt="" loading="lazy" src="https://tile.openstreetmap.org/'+z+'/'+(x+c)+'/'+(y+r)+'.png" style="position:absolute;left:'+(ox+c*tw)+'%;top:'+(oy+r*th)+'%;width:'+tw+'%;aspect-ratio:1;max-width:none;filter:sepia(.28) saturate(1.35) hue-rotate(-8deg) brightness(1.05) contrast(1.02)">';return s;}
+var routeD='M196 68 C176 63 152 55 128 49 C104 43 84 41 70 42 C62 43 58 50 54 57 C51 62 49 65 47 68';
+var ngabul='<div style="position:relative;aspect-ratio:2.34;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#f3efe0">'
+ +tiles(14,13227,8494,4,2,-20,-48,36)
+ +'<svg viewBox="0 0 234 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none">'
+ +'<path d="'+routeD+'" fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round" stroke-dasharray="0.1 6.8"/>'
+ +'<path d="'+routeD+'" fill="none" stroke="#7a1f2b" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="0.1 6.8" stroke-dashoffset="3.4"/>'
+ +'<circle r="3.6" fill="#f6c945" stroke="#fff" stroke-width="1.4" style="filter:drop-shadow(0 0 4px rgba(246,201,69,.95))"><animateMotion dur="7s" repeatCount="indefinite" path="'+routeD+'"/></circle></svg>'
+ +'<span style="position:absolute;left:84%;top:68%;transform:translate(-50%,-50%);z-index:6;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #7a1f2b;box-shadow:0 0 0 2px #fff,0 2px 5px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border-radius:50%;background:#c9a24b;border:2px solid #7a1f2b"></span></span>'
+ +'<span style="position:absolute;left:28%;top:44%;transform:translate(-50%,-92%);z-index:6;width:34px;height:34px;border-radius:50%;background:rgba(255,253,244,.95);border:1.5px solid #c9a24b;box-shadow:0 2px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 28 22" width="24" height="19" fill="none" stroke="#b8912f" stroke-width="2.2" stroke-linecap="round"><path d="M2 4h24M5 8h18M7 8v12M21 8v12M7 14h14"/></svg></span>'
+ +'<span class="dn-riak" style="left:20%;top:69%"></span>'
+ +'<span style="position:absolute;left:20%;top:69%;transform:translate(-50%,-100%);z-index:7;width:36px;height:43px;filter:drop-shadow(0 3px 4px rgba(90,40,50,.35))"><svg viewBox="0 0 30 36" width="36" height="43"><path d="M15 35C15 35 3 22 3 12a12 12 0 1 1 24 0c0 10-12 23-12 23z" fill="#a86a7d" stroke="#fff" stroke-width="1.6"/><circle cx="15" cy="12" r="5" fill="#fff"/></svg></span>'
+ +pill('Gapura Balai Desa Sukodono','30%','9%')+pill('Lokasi Acara','16%','82%')+pill('Dari Bundaran Ngabul','79%','90%')
+ +'<span style="position:absolute;left:5px;bottom:3px;z-index:7;font:7.5px Georgia,serif;color:#666">\u00a9 OpenStreetMap contributors</span></div>';
+var st=document.createElement('style');
+st.textContent='@keyframes dnRiak{0%{transform:translate(-50%,-50%) scale(.45);opacity:.75}70%{opacity:.18}100%{transform:translate(-50%,-50%) scale(1.9);opacity:0}}.dn-riak{position:absolute;z-index:5;width:30px;height:11px;border:1.6px solid rgba(168,106,125,.65);border-radius:50%;animation:dnRiak 2.6s ease-out infinite;pointer-events:none}';
+document.head.appendChild(st);
 function fixDenah(){
   document.querySelectorAll('.rf-toggle').forEach(function(bar){
     var wrap=bar.parentElement; if(!wrap||wrap.dataset.rf2057)return;
@@ -16,9 +35,17 @@ function fixDenah(){
     var head=document.createElement('div');
     head.innerHTML='<div style="text-align:center;font-family:\'Pinyon Script\',\'Great Vibes\',cursive;font-size:34px;line-height:1.1;color:#7a1f2b">Denah Lokasi</div><div style="width:72px;height:1px;background:linear-gradient(90deg,transparent,#c9a24b,transparent);margin:6px auto 8px"></div><p style="text-align:center;font:italic 13px/1.6 Georgia,serif;margin:0 4px 10px;color:#3c5546">Patokan: Gapura Balai Desa Sukodono \u2014 lokasi di belakang SDN 2 Sukodono.</p>';
     wrap.insertBefore(head,bar);
-    var osm=paneB.innerHTML;
-    paneA.innerHTML='<div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.45)">'+osm+pill('Dari Bundaran Ngabul','78%','14%')+pill('Gapura Balai Desa Sukodono','46%','30%')+pill('Lokasi Acara','30%','72%')+'</div><p style="margin:10px 4px 2px;text-align:center;font:italic 13.5px/1.55 Georgia,serif;color:#5a6b5e">'+capA+'</p>';
-    var dm=paneB.firstElementChild; if(dm){dm.style.position='relative';dm.insertAdjacentHTML('beforeend',pill('Sindikat Kartu','76%','47%')+pill('Gapura Balai Desa Sukodono','34%','8%'));}     var c=paneB.querySelector('.rf-cap'); if(c)c.textContent=capB;
+    paneA.innerHTML=ngabul+'<p style="margin:10px 4px 2px;text-align:center;font:italic 13.5px/1.55 Georgia,serif;color:#5a6b5e">'+capA+'</p>';
+    var dm=paneB.firstElementChild;
+    if(dm&&!paneB.querySelector('.dn-sindikat')){
+      var holder=document.createElement('div');
+      holder.style.cssText='position:relative';
+      paneB.insertBefore(holder,dm); holder.appendChild(dm);
+      var sp=document.createElement('span'); sp.className='dn-sindikat';
+      sp.innerHTML=pill('Sindikat Kartu','76%','47%')+pill('Gapura Balai Desa Sukodono','34%','8%');
+      holder.appendChild(sp);
+    }
+    var c=paneB.querySelector('.rf-cap'); if(c)c.textContent=capB;
     var card=wrap.closest('article')||wrap.parentElement;
     if(card)card.querySelectorAll('a').forEach(function(a){if(/Lihat Lokasi/i.test(a.textContent||''))a.style.cssText+=';background:#7a1f2b!important;color:#fff8e6!important;border-radius:999px!important;border:1px solid #c9a24b!important;';});
   });
