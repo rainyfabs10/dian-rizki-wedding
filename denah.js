@@ -22,10 +22,10 @@ function theme(){
     it.wrap.style.background=d?'#1a2a1f':'#f0f5e8';
     it.title.style.color=d?'#e8a7b8':'#7a1f2b';
     it.pat.style.color=d?'#e8a7b8':'#c45a72';
-    it.bar.style.background=d?'#243528':'#f7f1e3';
+    it.bar.style.setProperty('background',d?'#243528':'#f7f1e3','important');
     it.caps.forEach(function(c){c.style.color=d?'#d8e6d5':'#5a6b5e';});
     if(it.card)it.card.style.setProperty('background',d?'#14201a':'#fffefa','important');if(it.btn)it.btn.style.setProperty('background',d?'#c45a72':'#7a1f2b','important');
-    it.bar.querySelectorAll('button').forEach(function(b){b.style.setProperty('color',b.getAttribute('aria-pressed')==='true'?'#fff8e6':(d?'#e9e2cf':'#315c46'),'important');});
+    it.bar.querySelectorAll('button').forEach(function(b){b.style.setProperty('background',b.getAttribute('aria-pressed')==='true'?'#315c46':'transparent','important');b.style.setProperty('color',b.getAttribute('aria-pressed')==='true'?'#fff8e6':(d?'#e9e2cf':'#315c46'),'important');});
   });
 }
 function fixDenah(){
