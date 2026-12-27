@@ -25,7 +25,7 @@ function theme(){
     it.bar.style.background=d?'#243528':'#f7f1e3';
     it.caps.forEach(function(c){c.style.color=d?'#d8e6d5':'#5a6b5e';});
     if(it.card)it.card.style.setProperty('background',d?'#14201a':'#fffefa','important');if(it.btn)it.btn.style.setProperty('background',d?'#c45a72':'#7a1f2b','important');
-    it.bar.querySelectorAll('button').forEach(function(b){if(b.getAttribute('aria-pressed')!=='true')b.style.color=d?'#e9e2cf':'#315c46';});
+    it.bar.querySelectorAll('button').forEach(function(b){b.style.setProperty('color',b.getAttribute('aria-pressed')==='true'?'#fff8e6':(d?'#e9e2cf':'#315c46'),'important');});
   });
 }
 function fixDenah(){
