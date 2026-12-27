@@ -1,56 +1,28 @@
-/* Denah elegan: Ngabul 20.57 + Detail Sukodono 18.09, terang & gelap */
+/* Denah elegan 20.57: tile OSM asli, rute titik marun-putih, 1 titik kuning bergerak */
 (function(){
 'use strict';
-var capA='Dari Bundaran Ngabul, lanjutkan ke arah barat, lalu masuk melalui Gapura Balai Desa Sukodono.';
-var capB='Patokan Sindikat Kartu, Masjid Nurul Huda & SDN 2 Sukodono';
-function pill(t,x,y,s){return '<span style="position:absolute;left:'+x+';top:'+y+';transform:translate(-50%,-50%);background:rgba(255,253,244,.96);border:1px solid rgba(122,31,43,.4);color:#7a1f2b;border-radius:999px;padding:2px 7px;font:600 '+(s||10)+'px Georgia,serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:5;pointer-events:none">'+t+'</span>';}
-function pinAt(x,y,w){var h=Math.round(w*1.21);return '<span style="position:absolute;left:'+x+';top:'+y+';transform:translate(-50%,-94%);z-index:6;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))"><svg width="'+w+'" height="'+h+'" viewBox="0 0 38 46"><path d="M19 44C19 44 3 28.5 3 16.5A16 16 0 1 1 35 16.5C35 28.5 19 44 19 44Z" fill="#7a1f2b" stroke="#fff8e6" stroke-width="2"/><circle cx="19" cy="16.5" r="6.5" fill="#fff8e6"/></svg></span>';}
-function tiles(z,x,y){var s='';for(var r=0;r<2;r++)for(var c=0;c<3;c++)s+='<img src="https://tile.openstreetmap.org/'+z+'/'+(x+c)+'/'+(y+r)+'.png" alt="" style="width:100%;height:100%;object-fit:cover;opacity:1!important;filter:saturate(2) contrast(1.1)">';return '<div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)">'+s+'</div>';}
-var attr='<span style="position:absolute;left:4px;bottom:3px;z-index:4;font:8px Georgia,serif;color:#555;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:4px">\u00a9 OpenStreetMap contributors</span>';
-var wide='<div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.55);aspect-ratio:2.2/1;background:#eef2df">'+tiles(12,3306,2044)
-+'<svg viewBox="0 0 100 45" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none"><path d="M84 37C70 31 54 20 40 14L29 16 20 18" fill="none" stroke="#7a1f2b" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0.1 2.6"/><circle r="1.8" fill="#c9a24b" stroke="#fff8e6" stroke-width=".5"><animateMotion dur="5s" repeatCount="indefinite" path="M84 37C70 31 54 20 40 14L29 16 20 18"/></circle></svg>'
-+pill('Dari Bundaran Ngabul','76%','82%',8.5)+pill('Gapura Balai Desa Sukodono','56%','13%',8.5)+'<span style="position:absolute;left:40%;top:31%;transform:translate(-50%,-50%);z-index:6;font-size:18px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))">\u26e9</span>'+pinAt('20%','40%',30)+pill('Lokasi Acara','16%','64%',9)+attr+'</div>';
-var _crop='<div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.55);background:#eef2df;line-height:0"><img src="/denah-ngabul-elegan.jpg" alt="Denah dari Bundaran Ngabul ke Lokasi Acara" style="width:100%;height:auto;display:block;opacity:1!important;filter:none"><span style="position:absolute;left:66%;top:58%;width:16px;height:16px;transform:translate(-50%,-50%);border-radius:50%;background:#f3ead6;z-index:6"></span>'+anim('M84 35C70 29 52 17 38 13L27 15 18 18',18,18,42.4,'2.36/1')+'</div>';var detail='<div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.55);aspect-ratio:1.55/1;background:#eef2df">'+tiles(15,26453,16357)
-+'<svg viewBox="0 0 100 64.5" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none"><path d="M57 6L57 34C57 44 50 48 42 48L34 48" fill="none" stroke="#7a1f2b" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="0.1 2.4"/><circle r="1.5" fill="#c9a24b" stroke="#fff8e6" stroke-width=".5"><animateMotion dur="5s" repeatCount="indefinite" path="M57 6L57 34C57 44 50 48 42 48L34 48"/></circle></svg>'
-+pinAt('33%','76%',34)
-+pill('Gapura Balai Desa Sukodono','34%','8%',9)+pill('\ud83c\udf93 SDN 1 Sukodono','72%','9%',9)+pill('\ud83d\udd4c Masjid Nurul Huda','71%','30%',9)+pill('SDN 3 Sukodono','27%','34%',9)+pill('Sindikat Kartu','76%','47%',9)+pill('Lokasi Acara','15%','68%',9)+pill('Balai Desa Sukodono','68%','64%',9)+pill('SDN 2 Sukodono','63%','79%',9)+attr+'</div>';
-function anim(path,x,y,h,ar){function dot(r,o,b){return '<circle r="'+r+'" fill="#c9a24b" opacity="'+o+'" stroke="#fff8e6" stroke-width=".4"><animateMotion dur="7s" begin="'+b+'s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.86;1" path="'+path+'"/></circle>';}return '<svg class="rf-anim" viewBox="0 0 100 '+h+'" preserveAspectRatio="none" style="position:absolute;top:0;left:0;width:100%;aspect-ratio:'+ar+';z-index:7;pointer-events:none">'+dot(1.6,1,0)+'</svg>';}function watch(el){if(!window.IntersectionObserver)return;new IntersectionObserver(function(es){es.forEach(function(e){el.querySelectorAll('.rf-anim').forEach(function(s){if(e.isIntersecting){if(s.unpauseAnimations)s.unpauseAnimations();}else if(s.pauseAnimations)s.pauseAnimations();});});},{threshold:.15}).observe(el);}var items=[];
-function isDark(){return !!document.querySelector('button[aria-label="Aktifkan mode terang"]')||/dark/i.test(document.documentElement.className+' '+document.body.className)||document.documentElement.getAttribute('data-theme')==='dark';}
-function theme(){
-  var d=isDark();
-  items.forEach(function(it){
-    it.wrap.style.background=d?'#1a2a1f':'#f0f5e8';
-    it.title.style.color=d?'#e8a7b8':'#7a1f2b';
-    it.pat.style.color=d?'#e8a7b8':'#c45a72';
-    it.bar.style.setProperty('background',d?'#243528':'#f7f1e3','important');
-    it.caps.forEach(function(c){c.style.color=d?'#d8e6d5':'#5a6b5e';});
-    if(it.card)it.card.style.setProperty('background',d?'#14201a':'#fffefa','important');if(it.btn)it.btn.style.setProperty('background',d?'#c45a72':'#7a1f2b','important');
-    it.bar.querySelectorAll('button').forEach(function(b){b.style.setProperty('background',b.getAttribute('aria-pressed')==='true'?'#315c46':'transparent','important');b.style.setProperty('color',b.getAttribute('aria-pressed')==='true'?'#fff8e6':(d?'#e9e2cf':'#315c46'),'important');});
-  });
-}
-function fixDenah(){
-  document.querySelectorAll('.rf-toggle').forEach(function(bar){
-    var wrap=bar.parentElement; if(!wrap||wrap.dataset.rf1809)return;
-    var paneA=bar.nextElementSibling; if(!paneA)return;
-    var paneB=paneA.nextElementSibling; if(!paneB)return;
-    wrap.dataset.rf1809='1';
-    wrap.style.cssText='background:#f0f5e8;border:1px solid rgba(201,162,75,.5);border-radius:16px;box-shadow:0 6px 18px rgba(122,31,43,.08);padding:12px 12px 10px;margin:8px 0 12px';
-    var pat=document.createElement('p');
-    pat.textContent='Patokan Gapura Balai Desa Sukodono & Belakang SDN 2 Sukodono';
-    pat.style.cssText='text-align:center;font:italic 12.5px/1.5 Georgia,serif;margin:12px 10px 4px;color:#c45a72';
-    wrap.parentElement.insertBefore(pat,wrap);
-    bar.style.cssText='display:flex;flex-wrap:nowrap;gap:0;background:#f7f1e3;border:1px solid rgba(201,162,75,.55);border-radius:999px;padding:4px;margin:12px 0 12px;overflow:hidden';
-    bar.querySelectorAll('button').forEach(function(b,i){b.style.cssText+=';flex:'+(i?0.82:1.3)+' 1 0;min-width:0;white-space:nowrap;font-size:10px;letter-spacing:-.2px;line-height:1.2;padding:21px 1px;border-radius:999px;border:0!important;outline:0!important;box-shadow:none!important;font-family:Georgia,serif;overflow:visible';b.addEventListener('click',function(){setTimeout(theme,60);});});
-    var head=document.createElement('div');
-    head.innerHTML='<div style="display:flex;align-items:center;gap:12px;padding:2px 2px 0"><span style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a24b)"></span><span class="rf-denah-title" style="font-family:\'Pinyon Script\',\'Great Vibes\',cursive;font-size:34px;line-height:1.1;color:#7a1f2b;white-space:nowrap">Denah Lokasi</span><span style="flex:1;height:1px;background:linear-gradient(90deg,#c9a24b,transparent)"></span></div>';
-    wrap.insertBefore(head,bar);
-    paneA.innerHTML=wide+'<p class="rf-denah-cap" style="margin:9px 6px 2px;text-align:center;font:italic 13px/1.55 Georgia,serif;color:#5a6b5e">'+capA+'</p>';
-    var c=paneB.querySelector('.rf-cap'); if(c)c.textContent=capB;paneB.style.position='relative';paneB.insertAdjacentHTML('beforeend',pill('Gapura Sukodono','34%','8%',8.5)+'<span style="position:absolute;left:59%;top:44%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:#f3ead6;z-index:6"></span>'+anim('M57 6L57 30C57 38 51 41 43 41',43,41,64.5,'1.55/1'));watch(wrap);
-    var card=wrap.closest('article')||wrap.parentElement;
-    var btn=null;if(card){card.querySelectorAll('a').forEach(function(a){if(/Lihat Lokasi/i.test(a.textContent||''))btn=a;a.style.cssText+=';background:#7a1f2b!important;color:#fff8e6!important;border-radius:999px!important;border:1px solid #c9a24b!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:14px 38px!important;font-size:13px!important;letter-spacing:.18em!important;font-weight:700!important;text-transform:uppercase!important;box-shadow:0 10px 24px rgba(122,31,43,.28)!important;margin-top:4px!important';});}
-    if(card)card.querySelectorAll('*').forEach(function(el){if(el.children.length===0&&/Berada di belakang SD Negeri 2 Sukodono/.test(el.textContent||''))el.style.display='none';});items.push({wrap:wrap,bar:bar,pat:pat,title:head.querySelector('.rf-denah-title'),caps:[].slice.call(wrap.querySelectorAll('.rf-denah-cap')),card:card,btn:btn});
-  });
-  theme();
-}
-fixDenah(); setInterval(fixDenah,500);
+var capA='Dari Bundaran Ngabul, ikuti titik marun menuju Gapura Balai Desa Sukodono,<br>lalu belok turun ke Lokasi Acara.';
+var capB='Patokan Sindikat Kartu, Masjid Nurul Huda &amp; SDN 2 Sukodono';
+function tiles(z,x,y,cols,rows,ox,oy,tw){var s='',th=tw*2.34;for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)s+='<img src="https://tile.openstreetmap.org/'+z+'/'+(x+c)+'/'+(y+r)+'.png" alt="" loading="lazy" style="position:absolute;left:'+(ox+c*tw)+'%;top:'+(oy+r*th)+'%;width:'+tw+'%;aspect-ratio:1;max-width:none">';return s}
+function lab(t,x,y,fs,align){return '<span class="dn-lab" style="left:'+x+'%;top:'+y+'%;font-size:'+(fs||8.5)+'px;transform:translate('+(align||-50)+'%,-50%)">'+t+'</span>'}
+function pin(x,y){return '<span style="position:absolute;left:'+x+'%;top:'+y+'%;transform:translate(-50%,-100%);z-index:6;width:30px;height:36px;filter:drop-shadow(0 3px 4px rgba(90,40,50,.35))"><svg viewBox="0 0 30 36" width="30" height="36"><path d="M15 35C15 35 3 22 3 12a12 12 0 1 1 24 0c0 10-12 23-12 23z" fill="#a86a7d" stroke="#fff" stroke-width="1.6"/><circle cx="15" cy="12" r="5" fill="#fff"/></svg></span><span style="position:absolute;left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%);z-index:5;width:22px;height:7px;border:1.5px solid rgba(168,106,125,.55);border-radius:50%"></span>'}
+function gapura(x,y){return '<span style="position:absolute;left:'+x+'%;top:'+y+'%;transform:translate(-50%,-90%);z-index:6;width:28px;height:22px;filter:drop-shadow(0 1px 2px rgba(120,90,20,.5))"><svg viewBox="0 0 28 22" width="28" height="22" fill="none" stroke="#b8912f" stroke-width="2.2" stroke-linecap="round"><path d="M2 4h24M5 8h18M7 8v12M21 8v12M7 14h14"/></svg></span>'}
+function bundaran(x,y){return '<span style="position:absolute;left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%);z-index:6;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #7a1f2b;box-shadow:0 0 0 2px #fff,0 2px 5px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border-radius:50%;background:#c9a24b;border:2px solid #7a1f2b"></span></span>'}
+function route(d){return '<svg viewBox="0 0 234 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none"><path d="'+d+'" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 6.5"/><path d="'+d+'" fill="none" stroke="#7a1f2b" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.1 6.5" stroke-dashoffset="3.25"/><circle r="3" fill="#f2c94c" stroke="#fff" stroke-width="1.2"><animateMotion dur="6s" repeatCount="indefinite" path="'+d+'"/></circle></svg>'}
+var attr='<span style="position:absolute;right:4px;bottom:3px;z-index:7;font:7.5px Georgia,serif;color:#666;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:6px">\u00a9 OpenStreetMap contributors</span>';
+var mapA='<div class="dn-map">'+tiles(14,13227,8494,3,2,-8,-48,36)+route('M196 68 C176 63 152 55 128 49 C104 43 84 41 70 42 C62 43 58 50 54 57 C51 62 49 65 47 68')+bundaran(84,68)+gapura(28,44)+pin(20,69)+lab('Gapura Balai Desa Sukodono',29,31,8.5)+lab('Lokasi Acara',11,79,8.5)+lab('Dari Bundaran Ngabul',82,86,8.5)+attr+'</div>';
+var mapB='<div class="dn-map">'+tiles(15,26454,16989,3,2,-6,-42,38)+route('M56 30 C74 40 92 50 108 60 C116 65 120 69 122 73')+gapura(24,32)+pin(52,74)+lab('Gapura Balai Desa Sukodono',25,16,8.5)+lab('SDN 1 Sukodono',53,15,8.5)+lab('Masjid Nurul Huda',79,16,8.5)+lab('SDN 3 Sukodono',86,40,8.5)+lab('Sindikat Kartu',66,47,8.5)+lab('Balai Desa Sukodono',34,52,8.5)+lab('SDN 2 Sukodono',17,76,8.5)+lab('Lokasi Acara',52,88,8.5)+attr+'</div>';
+var css=document.createElement('style');css.textContent='.dn-map{position:relative;aspect-ratio:2.34;border-radius:13px;overflow:hidden;border:1px solid rgba(201,162,75,.65);background:#eef2df}.dn-lab{position:absolute;z-index:7;white-space:nowrap;font-family:Georgia,serif;font-weight:600;color:#5b2330;background:rgba(255,253,244,.92);border:1px solid rgba(122,31,43,.35);border-radius:999px;padding:2px 7px;line-height:1.15;box-shadow:0 1px 3px rgba(0,0,0,.12)}.rf-toggle{padding:3px!important;border-radius:999px!important}.rf-toggle button{padding:5px 6px!important;font-size:10.5px!important;white-space:nowrap!important}.rf-denah-cap,.rf-cap{font-style:italic!important;font-size:11px!important;line-height:1.55!important}';document.head.appendChild(css);
+function fix(){
+document.querySelectorAll('.rf-toggle').forEach(function(bar){
+var wrap=bar.parentElement;if(!wrap||wrap.dataset.dn2057)return;var paneA=bar.nextElementSibling;if(!paneA)return;var paneB=paneA.nextElementSibling;if(!paneB)return;wrap.dataset.dn2057='1';
+wrap.style.cssText='background:#eef4e6;border:1px solid #c9a86a;border-radius:17px;box-shadow:inset 0 0 0 3px #eef4e6,inset 0 0 0 4px rgba(201,168,106,.65),0 4px 14px rgba(90,70,30,.10);padding:12px 12px 10px;margin:14px 0';
+bar.style.cssText='display:flex;flex-wrap:nowrap;gap:2px;background:#f7f1e3;border:1px solid rgba(201,162,75,.55);border-radius:999px;padding:3px;margin:0 auto 10px;max-width:300px';
+bar.querySelectorAll('button').forEach(function(b){b.style.cssText+=';flex:1 1 0;min-width:0;padding:5px 6px;font-size:10.5px;white-space:nowrap;border-radius:999px'});
+paneA.innerHTML=mapA+'<p class="rf-denah-cap" style="margin:9px 4px 2px;text-align:center;color:#5a6b5e">'+capA+'</p>';
+var c=paneB.querySelector('.rf-cap');paneB.innerHTML=mapB+'<p class="rf-cap" style="margin:9px 4px 2px;text-align:center;color:#5a6b5e">'+capB+'</p>';
+var card=wrap.closest('article')||wrap.parentElement;
+if(card)card.querySelectorAll('a,button').forEach(function(a){if(/Lihat Lokasi/i.test(a.textContent)){a.style.setProperty('background','#a86a7d','important');a.style.setProperty('padding','8px 20px','important');a.style.setProperty('font-size','11px','important');a.style.setProperty('letter-spacing','1.6px','important');a.style.setProperty('border-radius','999px','important')}});
+});}
+fix();setInterval(fix,600);
 })();
