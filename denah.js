@@ -9,10 +9,10 @@ function pill(t,x,y){return '<span style="position:absolute;left:'+x+';top:'+y+'
 function tiles(z,x,y,cols,rows,ox,oy,tw){var s='',th=tw*2.34;for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)s+='<img alt="" loading="lazy" src="https://tile.openstreetmap.org/'+z+'/'+(x+c)+'/'+(y+r)+'.png" style="position:absolute;left:'+(ox+c*tw)+'%;top:'+(oy+r*th)+'%;width:'+tw+'%;aspect-ratio:1;max-width:none;filter:sepia(.28) saturate(1.35) hue-rotate(-8deg) brightness(1.05) contrast(1.02)">';return s;}
 var routeD='M196 68 C176 63 152 55 128 49 C104 43 84 41 70 42 C62 43 58 50 54 57 C51 62 49 65 47 68';
 var ngabul='<div style="position:relative;aspect-ratio:2.34;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#f3efe0">'
- +tiles(14,13227,8494,4,2,-20,-48,36)
+ +tiles(14,13227,8494,4,2,-36,-48,36)
  +'<svg viewBox="0 0 234 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none">'
- +'<path d="'+routeD+'" fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round" stroke-dasharray="0.1 6.8"/>'
- +'<path d="'+routeD+'" fill="none" stroke="#7a1f2b" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="0.1 6.8" stroke-dashoffset="3.4"/>'
+ +'<path d="M222 -4 C214 22 206 44 198 66 C194 78 196 90 200 104" fill="none" stroke="#fff7e8" stroke-width="10" stroke-linecap="round"/><path d="M222 -4 C214 22 206 44 198 66 C194 78 196 90 200 104" fill="none" stroke="#f2994a" stroke-width="7" stroke-linecap="round"/>'  +'<path d="'+routeD+'" fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round" stroke-dasharray="0.1 6.8"/>'
+ +'<path d="'+routeD+'" fill="none" stroke="#fff" stroke-width="5.4" stroke-linecap="round" stroke-dasharray="0.1 6.8"/>' +'<path d="'+routeD+'" fill="none" stroke="#7a1f2b" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="0.1 6.8" stroke-dashoffset="3.4"/>'
  +'<circle r="3.6" fill="#f6c945" stroke="#fff" stroke-width="1.4" style="filter:drop-shadow(0 0 4px rgba(246,201,69,.95))"><animateMotion dur="7s" repeatCount="indefinite" path="'+routeD+'"/></circle></svg>'
  +'<span style="position:absolute;left:84%;top:68%;transform:translate(-50%,-50%);z-index:6;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #7a1f2b;box-shadow:0 0 0 2px #fff,0 2px 5px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border-radius:50%;background:#c9a24b;border:2px solid #7a1f2b"></span></span>'
  +'<span style="position:absolute;left:28%;top:44%;transform:translate(-50%,-92%);z-index:6;width:34px;height:34px;border-radius:50%;background:rgba(255,253,244,.95);border:1.5px solid #c9a24b;box-shadow:0 2px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 28 22" width="24" height="19" fill="none" stroke="#b8912f" stroke-width="2.2" stroke-linecap="round"><path d="M2 4h24M5 8h18M7 8v12M21 8v12M7 14h14"/></svg></span>'
@@ -42,7 +42,7 @@ function fixDenah(){
       holder.style.cssText='position:relative';
       paneB.insertBefore(holder,dm); holder.appendChild(dm);
       var sp=document.createElement('span'); sp.className='dn-sindikat';
-      sp.innerHTML=pill('Sindikat Kartu','76%','47%')+pill('Gapura Balai Desa Sukodono','34%','8%');
+      sp.innerHTML=pill('Sindikat Kartu','76%','47%')+pill('Gapura Balai Desa Sukodono','23%','8%');
       holder.appendChild(sp);
     }
     var c=paneB.querySelector('.rf-cap'); if(c)c.textContent=capB;
