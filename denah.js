@@ -5,7 +5,7 @@
 'use strict';
 var capA='Dari Bundaran Ngabul, lanjutkan ke arah barat, lalu masuk melalui Gapura Balai Desa Sukodono.';
 var capB='Dari Gapura Balai Desa Sukodono, lanjutkan ke arah selatan. Di pertigaan Balai Desa, berbelok ke barat, lalu masuk di pertigaan belakang SDN 2 Sukodono.';
-function pill(t,x,y){return '<span style="position:absolute;left:'+x+';top:'+y+';transform:translate(-50%,-50%);background:rgba(255,253,244,.95);border:1px solid rgba(122,31,43,.35);color:#7a1f2b;border-radius:999px;padding:3px 10px;font:600 11px Georgia,serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:8">'+t+'</span>';}
+function pill(t,x,y){return '<span style="position:absolute;left:'+x+';top:'+y+';transform:translate(-50%,-50%);background:rgba(255,253,244,.95);border:1px solid rgba(122,31,43,.35);color:#7a1f2b;border-radius:999px;padding:2px 7px;font:600 clamp(7px,2.1vw,11px) Arial,Helvetica,sans-serif;max-width:calc(100% - 8px);box-sizing:border-box;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:8">'+t+'</span>';}
 function tiles(z,x,y,cols,rows,ox,oy,tw){var s='',th=tw*2.34;for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)s+='<img alt="" loading="lazy" src="https://tile.openstreetmap.org/'+z+'/'+(x+c)+'/'+(y+r)+'.png" style="position:absolute;left:'+(ox+c*tw)+'%;top:'+(oy+r*th)+'%;width:'+tw+'%;aspect-ratio:1;max-width:none;filter:sepia(.28) saturate(1.35) hue-rotate(-8deg) brightness(1.05) contrast(1.02)">';return s;}
 var routeD='M196 68 C176 63 152 55 128 49 C104 43 84 41 70 42 C62 43 58 50 54 57 C51 62 49 65 47 68';
 var ngabul='<div style="position:relative;aspect-ratio:2.34;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#f3efe0">'
@@ -30,8 +30,8 @@ function fixDenah(){
     var paneB=paneA.nextElementSibling; if(!paneB)return;
     wrap.dataset.rf2057='1';
     wrap.style.cssText='background:#fffdf4;border:1px solid rgba(201,162,75,.55);border-radius:18px;box-shadow:0 10px 28px rgba(122,31,43,.10);padding:16px 14px;margin:14px 0';
-    bar.style.cssText='display:flex;gap:4px;background:#f7f1e3;border:1px solid rgba(201,162,75,.5);border-radius:999px;padding:4px;margin:0 0 12px';
-    bar.querySelectorAll('button').forEach(function(b){b.style.cssText+=';border-radius:999px;font-family:Georgia,serif;';});
+    bar.style.cssText='display:flex;flex-wrap:nowrap;gap:4px;background:#f7f1e3;border:1px solid rgba(201,162,75,.5);border-radius:999px;padding:4px;margin:0 0 12px';
+    bar.querySelectorAll('button').forEach(function(b){b.style.cssText+=';border-radius:999px;font-family:inherit;flex:1 1 0;min-width:0;white-space:nowrap;padding:9px 6px;font-size:clamp(11px,3.2vw,13px);';});
     var head=document.createElement('div');
     head.innerHTML='<div style="text-align:center;font-family:\'Pinyon Script\',\'Great Vibes\',cursive;font-size:34px;line-height:1.1;color:#7a1f2b">Denah Lokasi</div><div style="width:72px;height:1px;background:linear-gradient(90deg,transparent,#c9a24b,transparent);margin:6px auto 8px"></div><p style="text-align:center;font:italic 13px/1.6 Georgia,serif;margin:0 4px 10px;color:#3c5546">Patokan: Gapura Balai Desa Sukodono \u2014 lokasi di belakang SDN 2 Sukodono.</p>';
     wrap.insertBefore(head,bar);
