@@ -52,3 +52,6 @@ function fixDenah(){
 }
 fixDenah(); setInterval(fixDenah,500);
 })();
+
+/* v68: tombol Lihat Lokasi selalu bisa diklik (overlay/petal/watermark tidak menghalangi) */
+(function(){'use strict';var URL='https://maps.app.goo.gl/dg6kgyEMZzyY9NUg8';function fix(){document.querySelectorAll('a').forEach(function(a){var t=(a.textContent||'').trim();var h=a.getAttribute('href')||'';if(!/Lihat Lokasi/i.test(t)&&h.indexOf('maps.app.goo.gl')<0&&h.indexOf('google.com/maps')<0)return;a.setAttribute('href',URL);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');a.style.setProperty('pointer-events','auto','important');a.style.setProperty('position','relative','important');a.style.setProperty('z-index','30','important');a.style.setProperty('cursor','pointer','important');a.style.setProperty('touch-action','manipulation','important');if(a.dataset.rfMaps68)return;a.dataset.rfMaps68='1';a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var w=null;try{w=window.open(URL,'_blank','noopener,noreferrer');}catch(_){}if(!w)window.location.href=URL;},true);});}fix();setInterval(fix,500);document.addEventListener('DOMContentLoaded',fix);})();
