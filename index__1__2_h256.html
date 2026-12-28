@@ -913,9 +913,9 @@ body>.column{flex:1 1 0;min-height:0;width:100%;margin-left:auto;margin-right:au
 body.opened>.column{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 body>.bottom-nav{position:static;flex:none}
 </style>
-<style id="ff-gap">html.ff-gap body{position:fixed;top:0;left:0;right:0;height:calc(100dvh + 49px)}</style>
+<style id="ff-gap">html.ff-gap{background:#fffdf7}html.ff-gap[data-theme="dark"]{background:#1e201b}</style>
 <script>
-/* Bug Firefox Android: tinggi halaman dilaporkan 49px lebih pendek dari area yang terlihat.
+/* Bug Firefox Android: strip di bawah menu tidak bisa diisi konten, jadi disamakan warnanya dengan menu.
    Aktif hanya bila selisih layar cocok dengan bug; mati sendiri bila Firefox sudah normal. */
 (function(){
   if(!/Android.*Firefox\//.test(navigator.userAgent))return;
