@@ -4,7 +4,7 @@
 var q=new URLSearchParams(location.search);
 function isOn(names){for(var i=0;i<names.length;i++){var v=(q.get(names[i])||'').toLowerCase();if(v==='1'||v==='true'||v==='on'||v==='yes')return true;}return false;}
 var wm=isOn(['wm','watermark']),kunci=isOn(['kunci','kunci_salin']),blurOn=isOn(['blur']);
-var hideGift=(q.get('to')==='Bapak/Ibu/Saudara/i'||q.get('kado')==='0'||isOn(['sembunyi_kado','sembunyikan_kado']));
+var hideGift=(q.get('kado')==='0'||isOn(['sembunyi_kado','sembunyikan_kado','sembunyi-kado','sembunyikan-kado']));
 var guest=q.get('to')||'';
 var css=document.createElement('style');
 css.textContent=''
