@@ -905,6 +905,14 @@
     .privacy-shield{transition:none}
   }
 </style>
+<style id="nav-tetap">
+/* Menu bawah diam: yang di-scroll hanya .column, bukan halaman */
+html,body{height:100%;margin:0;overflow:hidden}
+body,body.opened{height:100vh;height:100dvh;padding:0;overflow:hidden;display:flex;flex-direction:column}
+body>.column{flex:1 1 0;min-height:0;width:100%;margin-left:auto;margin-right:auto;overflow:hidden}
+body.opened>.column{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+body>.bottom-nav{position:static;flex:none}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2766,5 +2774,6 @@
   });
 })();
 </script>
+<script src="/kalender.js?v=2145"></script><script>(function(){function add(name,handle){if(document.querySelector("[data-ig=\""+handle+"\"]"))return;var els=[].slice.call(document.querySelectorAll("h1,h2,h3,h4,p,div,span"));var el=els.filter(function(e){return e.textContent.replace(/\s+/g," ").trim()===name})[0];if(!el)return;var a=document.createElement("a");a.href="https://www.instagram.com/"+handle+"/";a.target="_blank";a.rel="noopener";a.textContent="@"+handle;a.setAttribute("data-ig",handle);a.style.cssText="display:block;margin-top:6px;font-size:13px;letter-spacing:.08em;color:#8a6a4a;text-decoration:none;text-align:center";el.insertAdjacentElement("afterend",a)}function run(){add("Dian Novita Sari","dianovita582");add("Rizki Maulana","rainyfabs")}run();setInterval(run,800)})()</script>
 </body>
 </html>
