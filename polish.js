@@ -8,7 +8,7 @@ st.textContent=''
 +'#rf-credit .rf-small{font-size:8.5px!important}'
 +'#rf-credit p{font-size:11px!important;margin:2px 0!important}'
 +'#rf-credit a{display:inline-block;margin-top:7px;border:1px solid rgba(201,162,75,.65);border-radius:999px;padding:6px 14px;color:#315c46!important;background:rgba(255,253,244,.65);font-size:11.5px}'
-+'main{padding-bottom:20px}'
++'main{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}'
 +'.rf-toggle{flex-wrap:nowrap!important}.rf-toggle button{flex:1 1 0;padding:9px 6px!important;font-size:11.5px!important;white-space:normal;line-height:1.3}'
 +'button[aria-label="Aktifkan mode gelap"],button[aria-label="Nonaktifkan mode gelap"]{top:14px!important;bottom:auto!important;right:14px!important;z-index:9980!important}'
 +'figure[aria-label="Foto diperbesar"]{display:none!important}'
@@ -59,7 +59,7 @@ function pinNav(){
   target.style.setProperty('width','min(480px,100vw)','important');
   target.style.setProperty('max-width','100vw','important');
   target.style.setProperty('margin-left','auto','important');
-  target.style.setProperty('margin-right','auto','important');
+  target.style.setProperty('margin-right','auto','important');target.style.setProperty('margin-bottom','0px','important');target.style.setProperty('margin-top','0px','important');target.style.setProperty('padding-bottom','env(safe-area-inset-bottom,0px)','important');target.style.setProperty('box-shadow','0 -6px 24px rgba(49,92,70,.14),0 160px 0 0 #fffdf6','important');
   target.style.setProperty('transform','none','important');
   target.style.setProperty('transition','none','important');
   target.style.setProperty('animation','none','important');
