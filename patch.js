@@ -4,8 +4,9 @@
 var q=new URLSearchParams(location.search);
 var wm=false,kunci=false,blurOn=false,hideGift=false;
 var FEATURE_API='https://script.google.com/macros/s/AKfycbxKB8fGZyUF4FCEUz8uIKJu07OP5lY8zfp7vIvDM8UaZU0M989_0ZK4QY42v0eHadE_/exec';
+var bunga=false;function petals(){var el=document.getElementById('petals');if(el)el.style.display=bunga?'':'none';}petals();
 function applyFeatures(){
-  gift();watermark();copyLock();blurGuard();
+  gift();watermark();copyLock();blurGuard();petals();
 }
 function loadFeatures(){
   if(!guest)return;
@@ -16,7 +17,7 @@ function loadFeatures(){
   function finish(f){
     if(done)return;done=true;
     if(giftSection)giftSection.style.visibility='';
-    if(f){wm=!!f.watermark;kunci=!!f.kunciSalin;blurOn=!!f.blur;hideGift=!!f.sembunyikanKado;}
+    if(f){wm=!!f.watermark;kunci=!!f.kunciSalin;blurOn=!!f.blur;hideGift=!!f.sembunyikanKado;bunga=!!f.bungaJatuh;}
     applyFeatures();
   }
   var timer=setTimeout(function(){finish(null);},2500);
