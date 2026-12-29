@@ -2,9 +2,29 @@
 (function(){
 'use strict';
 var q=new URLSearchParams(location.search);
-function isOn(names){for(var i=0;i<names.length;i++){var v=(q.get(names[i])||'').toLowerCase();if(v==='1'||v==='true'||v==='on'||v==='yes')return true;}return false;}
-var wm=isOn(['wm','watermark']),kunci=isOn(['kunci','kunci_salin']),blurOn=isOn(['blur']);
-var hideGift=(q.get('kado')==='0'||isOn(['sembunyi_kado','sembunyikan_kado','sembunyi-kado','sembunyikan-kado']));
+var wm=false,kunci=false,blurOn=false,hideGift=false;
+var FEATURE_API='https://script.google.com/macros/s/AKfycbxKB8fGZyUF4FCEUz8uIKJu07OP5lY8zfp7vIvDM8UaZU0M989_0ZK4QY42v0eHadE_/exec';
+function applyFeatures(){
+  gift();watermark();copyLock();blurGuard();
+}
+function loadFeatures(){
+  if(!guest)return;
+  var heads=document.querySelectorAll('h1,h2,h3'),giftSection=null;
+  heads.forEach(function(h){if(h.textContent.trim()==='Tanda Kasih')giftSection=h.closest('section')||h.parentElement;});
+  if(giftSection)giftSection.style.visibility='hidden';
+  var done=false;
+  function finish(f){
+    if(done)return;done=true;
+    if(giftSection)giftSection.style.visibility='';
+    if(f){wm=!!f.watermark;kunci=!!f.kunciSalin;blurOn=!!f.blur;hideGift=!!f.sembunyikanKado;}
+    applyFeatures();
+  }
+  var timer=setTimeout(function(){finish(null);},2500);
+  fetch(FEATURE_API+'?action=featureGet&to='+encodeURIComponent(guest))
+    .then(function(r){return r.json();})
+    .then(function(d){clearTimeout(timer);finish(d&&d.ok?d.features:null);})
+    .catch(function(){clearTimeout(timer);finish(null);});
+}
 var guest=q.get('to')||'';
 var css=document.createElement('style');
 css.textContent=''
@@ -188,7 +208,7 @@ function calendar(){
     },true);
   });
 }
-function run(){mapToggle();credit();gift();watermark();copyLock();blurGuard();}
+function run(){mapToggle();credit();loadFeatures();}
 /* TEMP diagnostic rfdebug: capture wishes API calls in this session only */
 if(false){ /* diagnostic disabled */
   var NL=String.fromCharCode(10);
@@ -206,7 +226,7 @@ if(false){ /* diagnostic disabled */
     pre.textContent='RFDEBUG'+NL+JSON.stringify(log,null,1)+NL+'RESOURCES'+NL+res;},1500);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-[400,1200,2500,5000].forEach(function(ms){setTimeout(function(){mapToggle();credit();gift();},ms);});
+[400,1200,2500,5000].forEach(function(ms){setTimeout(function(){mapToggle();credit();},ms);});
 })();
 
 /* Tanda Kasih: transfer bank utama, hadiah fisik, QRIS alternatif terakhir */
