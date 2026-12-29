@@ -246,3 +246,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 [400,1200,2500,5000].forEach(function(ms){setTimeout(apply,ms);});
 setInterval(apply,1500);
 })();
+
+(function(){
+function fix(){
+var sec=document.getElementById('kado')||document.body;
+var best=null;sec.querySelectorAll('*').forEach(function(el){var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(t.indexOf('Silakan scan salah satu QRIS di atas dengan')>-1&&t.length<420&&el.children.length<=3){if(!best||t.length<best.textContent.length)best=el;}});
+if(best)best.textContent='Sebagai alternatif, silakan scan salah satu QRIS di atas.';
+var note=document.getElementById('rf-kado-note');
+if(note&&note.parentElement){Array.prototype.forEach.call(note.parentElement.children,function(ch){var t=(ch.textContent||'').toUpperCase();if(ch.id!=='rf-kado-note'&&t.indexOf('QRIS')===-1&&t.indexOf('KIRIM HADIAH FISIK')===-1&&(t.indexOf('SEABANK')>-1||t.indexOf('E-WALLET')>-1||t.indexOf('BRI')>-1||t.indexOf('DANA')>-1))ch.style.order='2';});}
+}
+fix();[400,1200,2500,5000].forEach(function(ms){setTimeout(fix,ms);});setInterval(fix,1200);
+})();
