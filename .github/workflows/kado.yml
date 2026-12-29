@@ -11,14 +11,14 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib
-          tag='<script src="kado.js?v=20261229c" defer></script>'
+          tag='<script src="kado.js?v=20261229d" defer></script>'
           for name in ['index__1__2_h256.html','index.html']:
               p=pathlib.Path(name)
               if not p.exists(): continue
               s=p.read_text(encoding='utf-8',errors='surrogateescape')
-              s=s.replace('kado.js?v=20261229"','kado.js?v=20261229c"');p.write_text(s,encoding='utf-8',errors='surrogateescape');continue
+              s=s.replace('kado.js?v=20261229"','kado.js?v=20261229c"')
               if '</body>' in s:
-                  s=s.replace('</body>',tag+'</body>',1)
+                  parts=s.rsplit('</body>',1);s=parts[0]+tag+'</body>'+parts[1]
               else:
                   s=s+tag
               p.write_text(s,encoding='utf-8',errors='surrogateescape')
