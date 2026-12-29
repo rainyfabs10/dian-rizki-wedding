@@ -1,7 +1,7 @@
 /* Tanda Kasih: transfer bank utama, hadiah fisik, QRIS alternatif terakhir */
 (function(){
 function txt(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
-function findText(root,needle){var all=root.querySelectorAll('*');for(var i=0;i<all.length;i++){var t=txt(all[i]);if(t.indexOf(needle)>-1&&all[i].children.length===0)return all[i];}return null;}
+function findText(root,needle){var all=root.querySelectorAll('*');for(var i=0;i<all.length;i++){var t=txt(all[i]);if(t.toUpperCase().indexOf(needle)>-1&&all[i].children.length===0)return all[i];}return null;}
 function common(a,b,c){var seen=[];var n=a;while(n){seen.push(n);n=n.parentElement;}n=b;while(n&&seen.indexOf(n)===-1)n=n.parentElement;var ab=n;while(ab&&!ab.contains(c))ab=ab.parentElement;return ab;}
 function apply(){
 var sec=document.getElementById('kado')||document.body;
@@ -9,7 +9,7 @@ var qHead=findText(sec,'SATU QRIS UNTUK SEMUA')||findText(sec,'QRIS \u00b7 ALTER
 var bank=findText(sec,'SEABANK');
 var fisik=findText(sec,'KIRIM HADIAH FISIK');
 if(!qHead||!bank||!fisik)return;
-if(txt(qHead).indexOf('SATU QRIS')>-1)qHead.textContent='QRIS \u00b7 ALTERNATIF';
+if(txt(qHead).toUpperCase().indexOf('SATU QRIS')>-1)qHead.textContent='QRIS \u00b7 ALTERNATIF';
 var best=null;sec.querySelectorAll('*').forEach(function(el){var t=txt(el);if(t.indexOf('Silakan scan salah satu QRIS di atas dengan')>-1&&t.length<420&&el.children.length<=3){if(!best||t.length<txt(best).length)best=el;}});
 if(best)best.textContent='Sebagai alternatif, silakan scan salah satu QRIS di atas.';
 var box=common(qHead,bank,fisik);if(!box)return;
@@ -38,14 +38,14 @@ setInterval(apply,1500);
 
 (function(){
 function txt(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
-function findSmall(needle,maxLen){var best=null;document.body.querySelectorAll('*').forEach(function(el){var t=txt(el);if(t.indexOf(needle)>-1&&t.length<=maxLen&&el.children.length<=4){if(!best||t.length<txt(best).length)best=el;}});return best;}
+function findSmall(needle,maxLen){var best=null;document.body.querySelectorAll('*').forEach(function(el){var t=txt(el);if(t.toUpperCase().indexOf(needle)>-1&&t.length<=maxLen&&el.children.length<=4){if(!best||t.length<txt(best).length)best=el;}});return best;}
 function common(a,b,c){var seen=[];var n=a;while(n){seen.push(n);n=n.parentElement;}n=b;while(n&&seen.indexOf(n)===-1)n=n.parentElement;var ab=n;while(ab&&!ab.contains(c))ab=ab.parentElement;return ab;}
 function apply(){
 var qHead=findSmall('SATU QRIS UNTUK SEMUA',60)||findSmall('QRIS \u00b7 ALTERNATIF',40);
 var bank=findSmall('SEABANK',30);
 var fisik=findSmall('KIRIM HADIAH FISIK',40);
 if(!qHead||!bank||!fisik)return;
-if(txt(qHead).indexOf('SATU QRIS')>-1)qHead.textContent='QRIS \u00b7 ALTERNATIF';
+if(txt(qHead).toUpperCase().indexOf('SATU QRIS')>-1)qHead.textContent='QRIS \u00b7 ALTERNATIF';
 var best=null;document.body.querySelectorAll('*').forEach(function(el){var t=txt(el);if(t.indexOf('Silakan scan salah satu QRIS di atas dengan')>-1&&t.length<420&&el.children.length<=3){if(!best||t.length<txt(best).length)best=el;}});
 if(best)best.textContent='Sebagai alternatif, silakan scan salah satu QRIS di atas.';
 var box=common(qHead,bank,fisik);if(!box||box===document.body)return;
@@ -72,14 +72,14 @@ apply();[400,1200,2500,5000].forEach(function(ms){setTimeout(apply,ms);});setInt
 
 (function(){
 function txt(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
-function findSmall(needle,maxLen){var best=null;document.body.querySelectorAll('*').forEach(function(el){var t=txt(el);if(t.indexOf(needle)>-1&&t.length<=maxLen&&el.children.length<=4){if(!best||t.length<txt(best).length)best=el;}});return best;}
+function findSmall(needle,maxLen){var best=null;document.body.querySelectorAll('*').forEach(function(el){var t=txt(el);if(t.toUpperCase().indexOf(needle)>-1&&t.length<=maxLen&&el.children.length<=4){if(!best||t.length<txt(best).length)best=el;}});return best;}
 function climb(el,marker,stop){var n=el;while(n&&n.parentElement){var t=txt(n).toUpperCase();if(t.indexOf(marker)>-1&&(!stop||t.indexOf(stop)===-1))return n;if(stop&&t.indexOf(stop)>-1)return null;n=n.parentElement;}return null;}
 function apply(){
 var qHead=findSmall('SATU QRIS UNTUK SEMUA',60)||findSmall('QRIS \u00b7 ALTERNATIF',40);
 var bank=findSmall('SEABANK',30);
 var fisik=findSmall('KIRIM HADIAH FISIK',40);
 if(!qHead||!bank||!fisik)return;
-if(txt(qHead).indexOf('SATU QRIS')>-1)qHead.textContent='QRIS \u00b7 ALTERNATIF';
+if(txt(qHead).toUpperCase().indexOf('SATU QRIS')>-1)qHead.textContent='QRIS \u00b7 ALTERNATIF';
 var scan=null;document.body.querySelectorAll('*').forEach(function(el){var t=txt(el);if(t.indexOf('Silakan scan salah satu QRIS di atas dengan')>-1&&t.length<420&&el.children.length<=3){if(!scan||t.length<txt(scan).length)scan=el;}});
 if(scan)scan.textContent='Sebagai alternatif, silakan scan salah satu QRIS di atas.';
 var qCard=climb(qHead,'UNDUH','SEABANK');
