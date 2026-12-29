@@ -69,3 +69,32 @@ document.body.querySelectorAll('img').forEach(function(img){if((img.alt||'').toU
 }
 apply();[400,1200,2500,5000].forEach(function(ms){setTimeout(apply,ms);});setInterval(apply,1500);
 })();
+
+(function(){
+function txt(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim();}
+function findSmall(needle,maxLen){var best=null;document.body.querySelectorAll('*').forEach(function(el){var t=txt(el);if(t.indexOf(needle)>-1&&t.length<=maxLen&&el.children.length<=4){if(!best||t.length<txt(best).length)best=el;}});return best;}
+function climb(el,marker,stop){var n=el;while(n&&n.parentElement){var t=txt(n).toUpperCase();if(t.indexOf(marker)>-1&&(!stop||t.indexOf(stop)===-1))return n;if(stop&&t.indexOf(stop)>-1)return null;n=n.parentElement;}return null;}
+function apply(){
+var qHead=findSmall('SATU QRIS UNTUK SEMUA',60)||findSmall('QRIS \u00b7 ALTERNATIF',40);
+var bank=findSmall('SEABANK',30);
+var fisik=findSmall('KIRIM HADIAH FISIK',40);
+if(!qHead||!bank||!fisik)return;
+if(txt(qHead).indexOf('SATU QRIS')>-1)qHead.textContent='QRIS \u00b7 ALTERNATIF';
+var scan=null;document.body.querySelectorAll('*').forEach(function(el){var t=txt(el);if(t.indexOf('Silakan scan salah satu QRIS di atas dengan')>-1&&t.length<420&&el.children.length<=3){if(!scan||t.length<txt(scan).length)scan=el;}});
+if(scan)scan.textContent='Sebagai alternatif, silakan scan salah satu QRIS di atas.';
+var qCard=climb(qHead,'UNDUH','SEABANK');
+var bankCard=climb(bank,'SALIN NOMOR','KIRIM HADIAH FISIK');
+var fisikCard=climb(fisik,'SALIN ALAMAT','SEABANK');
+if(!qCard||!bankCard||!fisikCard)return;
+if(!document.getElementById('rf-kado-note')){
+var note=document.createElement('div');note.id='rf-kado-note';
+note.style.cssText='width:100%;max-width:560px;margin:0 auto 16px;box-sizing:border-box;text-align:center;padding:14px 20px;border:1px solid rgba(84,130,105,.35);border-radius:16px;background:rgba(127,160,140,.12);';
+note.innerHTML='<div style="font-size:11px;font-weight:700;letter-spacing:.18em;margin-bottom:6px;">TRANSFER BANK \u00b7 PILIHAN UTAMA</div><div style="font-size:13.5px;line-height:1.65;">Untuk riwayat yang lebih jelas, kami menyarankan transfer bank. Mohon konfirmasi kepada kami setelah transfer. Terima kasih.</div>';
+bankCard.parentElement.insertBefore(note,bankCard);
+}
+var pos=qCard.compareDocumentPosition(fisikCard);
+if(pos&Node.DOCUMENT_POSITION_FOLLOWING){fisikCard.parentElement.insertBefore(qCard,fisikCard.nextSibling);}
+document.body.querySelectorAll('img').forEach(function(img){if((img.alt||'').toUpperCase().indexOf('QRIS')>-1&&img.parentElement){img.parentElement.style.backgroundColor='#fff';img.style.backgroundColor='#fff';}});
+}
+apply();[400,1200,2500,5000].forEach(function(ms){setTimeout(apply,ms);});setInterval(apply,1500);
+})();
